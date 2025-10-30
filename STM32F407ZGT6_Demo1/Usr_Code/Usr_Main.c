@@ -1,0 +1,76 @@
+#ifndef __USR_MAIN_C__
+#define __USR_MAIN_C__
+
+#include <stdint.h>
+#include <stdio.h>
+
+#include "Usr_Config.h"
+#include "Usr_Comm.h"
+#include "Usr_Led.h"
+#include "Usr_Key.h"
+#include "Usr_Uart.h"
+#include "Usr_Timer.h"
+
+
+void Usr_InitSetup(void)
+{
+	
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	Usr_Led_Init();
+	Usr_Key_Init();
+	Usr_Uart_Init();
+	Usr_Timer_Init();
+	//Usr_Lcd_Init();
+	//Usr_Lvgl_Init();
+	
+	printf("\nBoard Name: STM32F407ZGT6 From ZJY.\n");
+	#endif
+	
+	
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
+	
+	Usr_Task_Init();
+	
+	#endif
+}
+
+
+void Usr_MainLoop(void)
+{
+	static uint8_t RunCnt = 0;
+	
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	
+	if(Flg_EvtMs_1 == 1)
+	{
+		RunCnt++;
+		Usr_Led_Main();
+		Usr_Key_Main();
+		Usr_Uart_Main();
+		Usr_Timer_Main();
+		//Usr_Lcd_Main();
+		
+		Flg_EvtMs_1 = 0;
+		
+		if(RunCnt>=5)
+		{
+			//Usr_Lvgl_Main();
+			RunCnt = 0;
+		}
+	}
+
+	#endif
+
+	
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
+	
+	#endif
+}
+
+
+
+#endif
+
+
+
+
