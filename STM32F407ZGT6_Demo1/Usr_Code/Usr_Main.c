@@ -16,6 +16,7 @@ void Usr_InitSetup(void)
 {
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	
 	Usr_Led_Init();
 	Usr_Key_Init();
 	Usr_Uart_Init();
@@ -23,7 +24,8 @@ void Usr_InitSetup(void)
 	//Usr_Lcd_Init();
 	//Usr_Lvgl_Init();
 	
-	printf("\nBoard Name: STM32F407ZGT6 From ZJY.\n");
+	printf("\nBoard Name: STM32F407ZGT6_ZJY.\n");
+	
 	#endif
 	
 	
@@ -32,14 +34,21 @@ void Usr_InitSetup(void)
 	Usr_Task_Init();
 	
 	#endif
+
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
+
+	Usr_Task_Init();
+	
+	#endif
 }
 
 
 void Usr_MainLoop(void)
 {
-	static uint8_t RunCnt = 0;
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	
+	static uint8_t RunCnt = 0;
 	
 	if(Flg_EvtMs_1 == 1)
 	{
@@ -63,6 +72,10 @@ void Usr_MainLoop(void)
 
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
+	
+	#endif
+
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
 	
 	#endif
 }

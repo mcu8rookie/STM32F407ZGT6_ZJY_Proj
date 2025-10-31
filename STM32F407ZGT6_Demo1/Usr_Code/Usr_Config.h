@@ -1,6 +1,32 @@
 #ifndef __USR_CONFIG_H__
 #define __USR_CONFIG_H__
 
+#define CPU_TYPE_NONE				(0)
+#define CPU_TYPE_CM0				(1)
+#define CPU_TYPE_CM0P				(2)
+#define CPU_TYPE_CM3				(3)
+#define CPU_TYPE_CM4				(4)
+#define CPU_TYPE_CM4F				(5)
+#define CPU_TYPE_CM7				(6)
+
+//#define DEF_CPU_TYPE				CPU_TYPE_NONE
+//#define DEF_CPU_TYPE				CPU_TYPE_CM0
+//#define DEF_CPU_TYPE				CPU_TYPE_CM0P
+//#define DEF_CPU_TYPE				CPU_TYPE_CM3
+//#define DEF_CPU_TYPE				CPU_TYPE_CM4
+#define DEF_CPU_TYPE				CPU_TYPE_CM4F
+//#define DEF_CPU_TYPE				CPU_TYPE_CM7
+
+
+#define MCU_TYPE_NONE				(0)
+#define MCU_TYPE_STM32L496VG76		(1)
+#define MCU_TYPE_STM32F407ZGT6		(2)
+#define MCU_TYPE_STM32H743			(3)
+
+//#define DEF_MCU_TYPE				MCU_TYPE_NONE
+//#define DEF_MCU_TYPE				MCU_TYPE_STM32L496VG76
+#define DEF_MCU_TYPE				MCU_TYPE_STM32F407ZGT6
+//#define DEF_MCU_TYPE				MCU_TYPE_STM32H743
 
 #define BOARD_TYPE_NONE				(0)
 #define BOARD_TYPE_ALI_DEVKIT		(1)
@@ -12,14 +38,31 @@
 #define DEF_BOARD_TYPE		BOARD_TYPE_F407_ZJY
 //#define DEF_BOARD_TYPE		BOARD_TYPE_F407_QMXX
 
+#if(defined(DEF_BOARD_TYPE)&&(DEF_BOARD_TYPE==BOARD_TYPE_NONE))
+
+#endif
+
+#if(defined(DEF_BOARD_TYPE)&&(DEF_BOARD_TYPE==BOARD_TYPE_ALI_DEVKIT))
+
+#endif
+
+#if(defined(DEF_BOARD_TYPE)&&(DEF_BOARD_TYPE==BOARD_TYPE_F407_ZJY))
+
+#endif
+
+#if(defined(DEF_BOARD_TYPE)&&(DEF_BOARD_TYPE==BOARD_TYPE_F407_QMXX))
+
+#endif
 
 
 
 #define OS_TYPE_NONE		(0)
 #define	OS_TYPE_FREERTOS	(1)
+#define OS_TYPE_THREADX		(2)
 
-#define DEF_OS_TYPE			OS_TYPE_NONE
+//#define DEF_OS_TYPE			OS_TYPE_NONE
 //#define DEF_OS_TYPE			OS_TYPE_FREERTOS
+#define DEF_OS_TYPE			OS_TYPE_THREADX
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 
@@ -29,11 +72,20 @@
 
 #endif
 
+#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
+
+#endif
+
+
 
 #define SPI1_TYPE_NORMAL	(1)
 #define SPI1_TYPE_DMA		(2)
 #define DEF_SPI1_TYPE		SPI1_TYPE_NORMAL
 //#define DEF_SPI1_TYPE		SPI1_TYPE_DMA
+
+
+
+
 
 #if(defined(DEF_SPI1_TYPE)&&(DEF_SPI1_TYPE==SPI1_TYPE_NORMAL))
 
@@ -42,6 +94,9 @@
 #if(defined(DEF_SPI1_TYPE)&&(DEF_SPI1_TYPE==SPI1_TYPE_DMA))
 
 #endif
+
+
+
 
 
 #endif
