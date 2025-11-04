@@ -35,6 +35,12 @@ void Usr_EventGroups_Init(void);
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
 
+#define DEF_EVTFLG_TASK1		0x1
+#define DEF_EVTFLG_TASK2		0x2
+#define DEF_EVTFLG_TASK3		0x4
+#define DEF_EVTFLG_KEY			0x10
+
+
 VOID        tx_application_define(VOID *first_unused_memory);
 
 #endif

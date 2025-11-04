@@ -135,7 +135,7 @@ void English_Font_test(void)
 	Show_Str(10,40,"8X16:abcdefghijklmnopqrstuvwxyz0123456789",RED,BLUE,16,0);
 	Show_Str(10,70,"8X16:ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",RED,BLUE,16,1);
 	Show_Str(10,100,"8X16:~!@#$%^&*()_+{}:<>?/|-+.",RED,BLUE,16,0); 
-	delay_ms(1200);
+	//delay_ms(1200);
 }
 
 //******************************************************************
@@ -152,7 +152,7 @@ void Chinese_Font_test(void)
 	Show_Str(10,50,"16X16:Welcome中景园",BLUE,YELLOW,16,1);
 	Show_Str(10,70,"24X24:Welcome中景园",BLUE,YELLOW,24,1);
 	Show_Str(10,100,"32X32:Welcome中景园",BLUE,YELLOW,32,1);
-	delay_ms(1200);
+	//delay_ms(1200);
 }
 
 //******************************************************************
@@ -185,18 +185,20 @@ void Pic_test(void)
 #if 1
 void Touch_Test(void)
 {
+	uint8_t Cnt = 0;
+	
 	uint16_t lastpos[2];//最后一次的数据
 	lastpos[0] = 0xffff;
 	//TP_Init();//触摸初始化
 	Usr_TP_Init();
 	LCD_Clear(WHITE);
-	DrawTestPage("测试7:Touch测试");
-	while(1)
+	//DrawTestPage("测试7:Touch测试");
+	while(0)
 	{	
 		tp_dev.scan(0);//扫描
 		if(tp_dev.sta&TP_PRES_DOWN)//有按键被按下
 		{	
-			//delay_ms(1);//必要的延时,否则老认为有按键按下.
+			delay_ms(1);//必要的延时,否则老认为有按键按下.
 			tx_thread_sleep(1);
 			if(tp_dev.x[0]<lcddev.width&&tp_dev.y[0]<lcddev.height)
 			{	
@@ -215,7 +217,14 @@ void Touch_Test(void)
 				LCD_ShowIntNum(26,lcddev.height-60,tp_dev.x[0],3,RED,BLACK,16);
 				LCD_ShowString(10,lcddev.height-40,"Y:",RED,BLACK,16,0);
 				LCD_ShowIntNum(26,lcddev.height-40,tp_dev.y[0],3,RED,BLACK,16);
-			}    
+
+				Cnt++;
+				
+				if(Cnt >= 3)
+				{
+					break;
+				}
+			}
 		}
   }
 }

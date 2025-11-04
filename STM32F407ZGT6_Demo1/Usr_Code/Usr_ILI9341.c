@@ -109,7 +109,7 @@ uint16_t LCD_ReadPoint(uint16_t x,uint16_t y)
 
 
 void LCD_Clear(uint16_t color)
-{          
+{   
 	uint16_t i,j; 
 	LCD_Address_Set(0,0,lcddev.width-1,lcddev.height-1);//ÉèÖÃÏÔÊ¾·¶Î§
 	for(i=0;i<lcddev.width;i++)
@@ -703,114 +703,7 @@ void Set_Dir(uint8_t dir)
 //³õÊ¼»¯lcd
 void LCD_Init(void)
 { 
-	#if 0
-  GPIO_InitTypeDef  GPIO_InitStructure;
-	FSMC_NORSRAMInitTypeDef  FSMC_NORSRAMInitStructure;
-  FSMC_NORSRAMTimingInitTypeDef  readWriteTiming; 
-	FSMC_NORSRAMTimingInitTypeDef  writeTiming;
-	
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB|RCC_AHB1Periph_GPIOD|RCC_AHB1Periph_GPIOE|RCC_AHB1Periph_GPIOF|RCC_AHB1Periph_GPIOG, ENABLE);//Ê¹ÄÜPD,PE,PF,PGÊ±ÖÓ  
-  RCC_AHB3PeriphClockCmd(RCC_AHB3Periph_FSMC,ENABLE);//Ê¹ÄÜFSMCÊ±ÖÓ  
-	
- 
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_15;//PB15 ÍÆÍìÊä³ö,¿ØÖÆ±³¹â
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;//ÆÕÍ¨Êä³öÄ£Ê½
-  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-  GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-  GPIO_Init(GPIOB, &GPIO_InitStructure);//³õÊ¼»¯ //PB15 ÍÆÍìÊä³ö,¿ØÖÆ±³¹â
-	
-  GPIO_InitStructure.GPIO_Pin = (3<<0)|(3<<4)|(7<<8)|(3<<14);//PD0,1,4,5,8,9,10,14,15 AF OUT
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;//¸´ÓÃÊä³ö
-  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-  GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-  GPIO_Init(GPIOD, &GPIO_InitStructure);//³õÊ¼»¯  
-	
-  GPIO_InitStructure.GPIO_Pin = (0X1FF<<7);//PE7~15,AF OUT
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;//¸´ÓÃÊä³ö
-  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-  GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-  GPIO_Init(GPIOE, &GPIO_InitStructure);//³õÊ¼»¯  
-
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12;//PF12,FSMC_A6
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;//¸´ÓÃÊä³ö
-  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-  GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-  GPIO_Init(GPIOF, &GPIO_InitStructure);//³õÊ¼»¯  
-
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12;//PF12,FSMC_A6
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;//¸´ÓÃÊä³ö
-  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-  GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-  GPIO_Init(GPIOG, &GPIO_InitStructure);//³õÊ¼»¯ 
-
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource0,GPIO_AF_FSMC);//PD0,AF12
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource1,GPIO_AF_FSMC);//PD1,AF12
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource4,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource5,GPIO_AF_FSMC); 
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource8,GPIO_AF_FSMC); 
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource9,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource10,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource14,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOD,GPIO_PinSource15,GPIO_AF_FSMC);//PD15,AF12
- 
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource7,GPIO_AF_FSMC);//PE7,AF12
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource8,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource9,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource10,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource11,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource12,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource13,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource14,GPIO_AF_FSMC);
-  GPIO_PinAFConfig(GPIOE,GPIO_PinSource15,GPIO_AF_FSMC);//PE15,AF12
- 
-  GPIO_PinAFConfig(GPIOF,GPIO_PinSource12,GPIO_AF_FSMC);//PF12,AF12
-  GPIO_PinAFConfig(GPIOG,GPIO_PinSource12,GPIO_AF_FSMC);
-
-
-  readWriteTiming.FSMC_AddressSetupTime = 0XF;	 //µØÖ·½¨Á¢Ê±¼ä£¨ADDSET£©Îª16¸öHCLK 1/168M=6ns*16=96ns	
-  readWriteTiming.FSMC_AddressHoldTime = 0x00;	 //µØÖ·±£³ÖÊ±¼ä£¨ADDHLD£©Ä£Ê½AÎ´ÓÃµ½	
-  readWriteTiming.FSMC_DataSetupTime = 60;			//Êý¾Ý±£´æÊ±¼äÎª60¸öHCLK	=6*60=360ns
-  readWriteTiming.FSMC_BusTurnAroundDuration = 0x00;
-  readWriteTiming.FSMC_CLKDivision = 0x00;
-  readWriteTiming.FSMC_DataLatency = 0x00;
-  readWriteTiming.FSMC_AccessMode = FSMC_AccessMode_A;	 //Ä£Ê½A 
-    
-
-	writeTiming.FSMC_AddressSetupTime =9;	      //µØÖ·½¨Á¢Ê±¼ä£¨ADDSET£©Îª9¸öHCLK =54ns 
-  writeTiming.FSMC_AddressHoldTime = 0x00;	 //µØÖ·±£³ÖÊ±¼ä£¨A		
-  writeTiming.FSMC_DataSetupTime = 8;		 //Êý¾Ý±£´æÊ±¼äÎª6ns*9¸öHCLK=54ns
-  writeTiming.FSMC_BusTurnAroundDuration = 0x00;
-  writeTiming.FSMC_CLKDivision = 0x00;
-  writeTiming.FSMC_DataLatency = 0x00;
-  writeTiming.FSMC_AccessMode = FSMC_AccessMode_A;	 //Ä£Ê½A 
-
- 
-  FSMC_NORSRAMInitStructure.FSMC_Bank = FSMC_Bank1_NORSRAM4;//  ÕâÀïÎÒÃÇÊ¹ÓÃNE4 £¬Ò²¾Í¶ÔÓ¦BTCR[6],[7]¡£
-  FSMC_NORSRAMInitStructure.FSMC_DataAddressMux = FSMC_DataAddressMux_Disable; // ²»¸´ÓÃÊý¾ÝµØÖ·
-  FSMC_NORSRAMInitStructure.FSMC_MemoryType =FSMC_MemoryType_SRAM;// FSMC_MemoryType_SRAM;  //SRAM   
-  FSMC_NORSRAMInitStructure.FSMC_MemoryDataWidth = FSMC_MemoryDataWidth_16b;//´æ´¢Æ÷Êý¾Ý¿í¶ÈÎª16bit   
-  FSMC_NORSRAMInitStructure.FSMC_BurstAccessMode =FSMC_BurstAccessMode_Disable;// FSMC_BurstAccessMode_Disable; 
-  FSMC_NORSRAMInitStructure.FSMC_WaitSignalPolarity = FSMC_WaitSignalPolarity_Low;
-	FSMC_NORSRAMInitStructure.FSMC_AsynchronousWait=FSMC_AsynchronousWait_Disable; 
-  FSMC_NORSRAMInitStructure.FSMC_WrapMode = FSMC_WrapMode_Disable;   
-  FSMC_NORSRAMInitStructure.FSMC_WaitSignalActive = FSMC_WaitSignalActive_BeforeWaitState;  
-  FSMC_NORSRAMInitStructure.FSMC_WriteOperation = FSMC_WriteOperation_Enable;	//  ´æ´¢Æ÷Ð´Ê¹ÄÜ
-  FSMC_NORSRAMInitStructure.FSMC_WaitSignal = FSMC_WaitSignal_Disable;   
-  FSMC_NORSRAMInitStructure.FSMC_ExtendedMode = FSMC_ExtendedMode_Enable; // ¶ÁÐ´Ê¹ÓÃ²»Í¬µÄÊ±Ðò
-  FSMC_NORSRAMInitStructure.FSMC_WriteBurst = FSMC_WriteBurst_Disable; 
-  FSMC_NORSRAMInitStructure.FSMC_ReadWriteTimingStruct = &readWriteTiming; //¶ÁÐ´Ê±Ðò
-  FSMC_NORSRAMInitStructure.FSMC_WriteTimingStruct = &writeTiming;  //Ð´Ê±Ðò
-
-  FSMC_NORSRAMInit(&FSMC_NORSRAMInitStructure);  //³õÊ¼»¯FSMCÅäÖÃ
-
-  FSMC_NORSRAMCmd(FSMC_Bank1_NORSRAM4, ENABLE);  // Ê¹ÄÜBANK1 
- #endif
- 
+ 	
 	delay_ms(50); 					// delay 50 ms 
 	
 	Set_Dir(DFT_SCAN_DIR);
@@ -925,6 +818,16 @@ void Usr_ILI9341_Init(void)
 {
 	LCD_Init();
 	LCD_Clear(WHITE);
+	Touch_Test();
+	
+	LCD_Clear(YELLOW);
+	//Show_Str(0,0,"8X16:ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",RED,BLUE,16,1);
+	Show_Str(0,0,"LCD Display function Demonstration!!!",RED,BLUE,16,1);
+	
+	Show_Str(0,20,"Task1: ",RED,BLUE,16,1);
+	Show_Str(0,40,"Task2: ",RED,BLUE,16,1);
+	Show_Str(0,60,"Task3: ",RED,BLUE,16,1);
+	Show_Str(0,80,"Task4: ",RED,BLUE,16,1);
 }
 
 
@@ -932,42 +835,68 @@ void Usr_ILI9341_Main(void)
 {
 	static uint8_t LcdCnt = 0;
 	
-	
 	switch(LcdCnt)
 	{
 		case 0:
 		{
+			
 			LCD_Clear(WHITE);
+			Gui_StrCenter(0,2,"Display White.",BLACK,BLUE,16,1);
 		}
 		break;
 		case 1:
 		{
+			
 			LCD_Clear(RED);
+			Gui_StrCenter(0,2,"Display Red.",WHITE,BLUE,16,1);
 		}
 		break;
 		case 2:
 		{
+			
 			LCD_Clear(BLUE);
+			Gui_StrCenter(0,2,"Display Blue.",WHITE,BLUE,16,1);
 		}
 		break;
 		case 3:
 		{
+			
 			LCD_Clear(YELLOW);
+			Gui_StrCenter(0,2,"Display Yellow.",BLUE,BLUE,16,1);
 		}
 		break;
 		case 4:
 		{
+			
 			LCD_Clear(GREEN);
+			Gui_StrCenter(0,2,"Display Green.",BLUE,BLUE,16,1);
 		}
 		break;
 		case 5:
 		{
+			
 			LCD_Clear(BLACK);
+			Gui_StrCenter(0,2,"Display Black.",WHITE,BLUE,16,1);
 		}
 		break;
-		
 		case 6:
 		{
+			
+			English_Font_test();
+			Gui_StrCenter(0,2,"Display English.",WHITE,BLUE,16,1);
+		}
+		break;
+		case 7:
+		{
+			
+			Chinese_Font_test();
+			Gui_StrCenter(0,2,"Display Chinese.",WHITE,BLUE,16,1);
+		}
+		break;
+		#if 0
+		case 6:
+		{
+			#if 0
 			main_test(); 		//²âÊÔÖ÷½çÃæ
 			Test_Color();  		//¼òµ¥Ë¢ÆÁÌî³ä²âÊÔ
 			Test_FillRec();		//¾ØÐÎ»æÍ¼²âÊÔ
@@ -976,8 +905,10 @@ void Usr_ILI9341_Main(void)
 			Chinese_Font_test();//ÖÐÎÄ×ÖÌåÊ¾Àý²âÊÔ
 			Pic_test();			//Í¼Æ¬ÏÔÊ¾Ê¾Àý²âÊÔ
 			Touch_Test();		//´¥ÃþÆÁÊÖÐ´²âÊÔ   Èç¹ûÏÔÊ¾ÆÁ²»´ø´¥Ãþ¹¦ÄÜ£¬Çë×¢ÊÍµô´Ë¾ä£¡
+			#endif
 		}	
 		break;
+		#endif
 		
 		default:
 		{
@@ -988,7 +919,7 @@ void Usr_ILI9341_Main(void)
 	}
 	
 	LcdCnt++;
-	if(LcdCnt>=7)
+	if(LcdCnt>=6)
 	{
 		LcdCnt=0;
 	}

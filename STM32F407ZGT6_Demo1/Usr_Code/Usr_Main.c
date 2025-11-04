@@ -12,9 +12,9 @@
 #include "Usr_Timer.h"
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
-	
+
 #include "Usr_Task.h"
-	
+
 #endif
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
@@ -78,9 +78,9 @@ void Usr_MainLoop(void)
 			RunCnt = 0;
 		}
 	}
-
+	
 	#endif
-
+	
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
 	

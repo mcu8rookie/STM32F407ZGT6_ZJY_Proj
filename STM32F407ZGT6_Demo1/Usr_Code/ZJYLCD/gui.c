@@ -126,7 +126,8 @@ void Show_Str(uint16_t x, uint16_t y,uint8_t *str,uint16_t fc, uint16_t bc,uint8
 				} 
 			  str++; 
 			}
-		}else//中文 
+		}
+		else//中文 
 		{   
 			if(x>(lcddev.width-sizey)||y>(lcddev.height-sizey)) return;  
 			bHz=0;//有汉字库    
@@ -140,7 +141,7 @@ void Show_Str(uint16_t x, uint16_t y,uint8_t *str,uint16_t fc, uint16_t bc,uint8
 			  LCD_ShowChinese12x12(x,y,str,fc,bc,sizey,mode);
 				str+=2; 
 				x+=sizey;//下一个汉字偏移	    
-			}						 
+		}						 
 	}   
 }
 
