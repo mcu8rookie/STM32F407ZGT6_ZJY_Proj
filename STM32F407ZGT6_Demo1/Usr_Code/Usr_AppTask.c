@@ -13,6 +13,8 @@
 #include "Usr_Timer.h"
 
 #include "Usr_Task.h"
+//#include "Usr_I2C.h"
+#include "Usr_ILI9341.h"
 
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
@@ -1111,7 +1113,7 @@ TX_THREAD	TASK2_TCB;
 extern 		void Task2_Main(ULONG arg);
 ULONG 		Task2_Arg;
 #define 	TASK2_STACK_SIZE	(512)
-uint64_t	Task2_Stack[TASK1_STACK_SIZE/8];
+uint64_t	Task2_Stack[TASK2_STACK_SIZE/8];
 #define 	TASK2_PRIORITY	(10)
 #define		TASK2_PREE_TH	(10)
 
@@ -1119,8 +1121,8 @@ TX_THREAD	TASK3_TCB;
 #define		TASK3_NAME		"TASK3_NAME"
 extern 		void Task3_Main(ULONG arg);
 ULONG 		Task3_Arg;
-#define 	TASK3_STACK_SIZE	(512)
-uint64_t	Task3_Stack[TASK1_STACK_SIZE/8];
+#define 	TASK3_STACK_SIZE	(1024)
+uint64_t	Task3_Stack[TASK3_STACK_SIZE/8];
 #define 	TASK3_PRIORITY	(10)
 #define		TASK3_PREE_TH	(10)
 
@@ -1213,13 +1215,19 @@ void Task3_Main(ULONG arg)
 	arg = arg;
 	
 	printf("\nTask3 Startup."); 
+
+	Usr_ILI9341_Init();
+	
+	#if 1
+	//Usr_I2C_Init();
+	#endif
 	
 	while(1)
 	{
 		Task3_RunCnt++;
 		
 		printf("\nTask3 RunCnt,%d,",Task3_RunCnt);
-		
+		Usr_ILI9341_Main();
 		//vTaskDelay(1000);
 		tx_thread_sleep(1000);
 	}

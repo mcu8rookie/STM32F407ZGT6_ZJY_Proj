@@ -11,6 +11,17 @@
 #include "Usr_Uart.h"
 #include "Usr_Timer.h"
 
+#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
+	
+#include "Usr_Task.h"
+	
+#endif
+
+#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
+
+#include "Usr_Task.h"
+
+#endif
 
 void Usr_InitSetup(void)
 {
@@ -34,9 +45,9 @@ void Usr_InitSetup(void)
 	Usr_Task_Init();
 	
 	#endif
-
+	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
-
+	
 	Usr_Task_Init();
 	
 	#endif

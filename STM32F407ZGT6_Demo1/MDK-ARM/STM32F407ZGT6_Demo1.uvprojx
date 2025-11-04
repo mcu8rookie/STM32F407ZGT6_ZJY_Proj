@@ -315,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>2</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F407xx,TX_INCLUDE_USER_DEFINE_FILE,TX_ENABLE_FPU_SUPPORT</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code;..\Usr_Code\lwbtn\src\include;..\Usr_Code\lwbtn\src\include\lwbtn;..\Usr_Code\threadx\common\inc;..\Usr_Code\threadx\ports\cortex_m4\keil\inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code;..\Usr_Code\lwbtn\src\include;..\Usr_Code\lwbtn\src\include\lwbtn;..\Usr_Code\threadx\common\inc;..\Usr_Code\threadx\ports\cortex_m4\keil\inc;..\Usr_Code\ZJYLCD</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -463,6 +463,16 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\usart.c</FilePath>
             </File>
+            <File>
+              <FileName>fsmc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\fsmc.c</FilePath>
+            </File>
+            <File>
+              <FileName>i2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\i2c.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -547,6 +557,26 @@
               <FileName>stm32f4xx_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_hal_i2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_hal_i2c_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_hal_sram.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_sram.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_ll_fsmc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_fsmc.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -663,6 +693,16 @@
               <FileName>Usr_AppTask.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\Usr_AppTask.c</FilePath>
+            </File>
+            <File>
+              <FileName>Usr_ILI9341.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\Usr_ILI9341.c</FilePath>
+            </File>
+            <File>
+              <FileName>Usr_Touch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\Usr_Touch.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1648,6 +1688,21 @@
               <FileName>tx_initialize_low_level.s</FileName>
               <FileType>2</FileType>
               <FilePath>..\Usr_Code\threadx\ports\cortex_m4\keil\tx_initialize_low_level.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>ZJYLCD</GroupName>
+          <Files>
+            <File>
+              <FileName>gui.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\ZJYLCD\gui.c</FilePath>
+            </File>
+            <File>
+              <FileName>test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\ZJYLCD\test.c</FilePath>
             </File>
           </Files>
         </Group>

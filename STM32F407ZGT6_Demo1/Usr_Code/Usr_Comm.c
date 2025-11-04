@@ -24,6 +24,22 @@ void delay1_ms(unsigned int arg1)
 	}
 }
 
+void delay1_us(unsigned int arg1)
+{
+	while(arg1>0)
+	{
+		arg1--;
+		
+		delay_var1 = 1000;
+		
+		while(delay_var1 > 0)
+		{
+			delay_var1--;
+		}
+	}
+}
+
+
 volatile uint32_t Usr_TickCounter0 = 0;
 volatile uint8_t Usr_TickCounter1 = 0;
 volatile uint8_t Usr_TickCounter2 = 0;

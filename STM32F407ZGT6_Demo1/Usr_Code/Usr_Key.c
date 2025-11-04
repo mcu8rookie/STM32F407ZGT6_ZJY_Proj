@@ -308,7 +308,7 @@ void Usr_Key_Init(void)
 	GPIO_InitTypeDef GPIO_InitStruct = {0};
 	
 	__HAL_RCC_GPIOE_CLK_ENABLE();
-
+	
 	GPIO_InitStruct.Pin = DEF_KEY1_PIN;
 	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
 	GPIO_InitStruct.Pull = GPIO_PULLUP;
