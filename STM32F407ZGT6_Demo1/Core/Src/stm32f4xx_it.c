@@ -220,7 +220,7 @@ void SysTick_Handler(void)
   HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
-	#if(1) // (defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	#if(0) //(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 	Usr_TickHandler();
 	#endif
 	

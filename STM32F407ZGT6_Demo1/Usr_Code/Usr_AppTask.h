@@ -40,6 +40,18 @@ void Usr_EventGroups_Init(void);
 #define DEF_EVTFLG_TASK3		0x4
 #define DEF_EVTFLG_KEY			0x10
 
+void Usr_EventGroups_Init(void);
+
+uint8_t Usr_Create_Task1(void);
+uint8_t Usr_Create_Task2(void);
+uint8_t Usr_Create_Task3(void);
+
+uint8_t Usr_Create_Task_Key(void);
+	
+uint8_t Usr_Create_Task_Lcd(void);
+	
+uint8_t Usr_Create_Task_Lvgl(void);
+
 
 VOID        tx_application_define(VOID *first_unused_memory);
 

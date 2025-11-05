@@ -46,6 +46,8 @@ volatile uint8_t Usr_TickCounter2 = 0;
 volatile uint8_t Usr_TickCounter3 = 0;
 volatile uint8_t Usr_TickCounter4 = 0;
 
+volatile uint8_t Usr_TickCounter5 = 0;
+
 
 
 volatile uint8_t Flg_EvtMs_1 = 0;
@@ -75,7 +77,7 @@ void Usr_TickHandler(void)
 			Flg_EvtMs_100 = 1;
 			Usr_TickCounter2 = 0;
 			Usr_TickCounter3++;
-
+			
 			if(Usr_TickCounter3>=10)
 			{
 				Flg_EvtMs_1000 = 1;

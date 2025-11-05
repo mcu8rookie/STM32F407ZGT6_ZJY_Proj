@@ -93,7 +93,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 {
 	lwobj = lwobj;
 	btn = btn;
-
+	
 	if(btn == &btns[0])
 	{
 		switch(evt)

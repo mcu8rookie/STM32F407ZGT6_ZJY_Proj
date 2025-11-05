@@ -16,12 +16,15 @@
 //#include "Usr_I2C.h"
 #include "Usr_ILI9341.h"
 #include "Usr_AppTask.h"
+#include "gui.h"
+
+#include "lvgl.h"
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 
 #endif
 
-#if 0 //(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
+#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
 
 #include "FreeRTOSConfig.h"
 #include "FreeRTOS.h"
@@ -1091,6 +1094,9 @@ void  tx_application_define(void *first_unused_memory)
 #include "tx_api.h"
 #include "tx_timer.h"
 
+#include "Usr_LvglTask.h"
+
+
 TX_EVENT_FLAGS_GROUP GroupStatic_Task_Ints_To_Task_Lcd;
 
 
@@ -1098,10 +1104,31 @@ uint32_t Task1_RunCnt = 0;
 uint32_t Task2_RunCnt = 0;
 uint32_t Task3_RunCnt = 0;
 
+uint32_t Task_Key_RunCnt = 0;
+
 uint32_t Task_Lcd_RunCnt = 0;
 
 uint8_t TaskNbr = 0;
 uint8_t EventFlagsNbr = 0;
+
+
+void Usr_EventGroups_Init(void)
+{	
+	UINT Rtn;
+	#if 1
+	Rtn = tx_event_flags_create(&GroupStatic_Task_Ints_To_Task_Lcd,"GroupStatic_Task_Ints_To_Task_Lcd");
+	if(Rtn == TX_SUCCESS)
+	{
+		EventFlagsNbr++;
+		printf("\nCreate EventFlags %s Success. Total EventFlags Number is %d, ",GroupStatic_Task_Ints_To_Task_Lcd.tx_event_flags_group_name,EventFlagsNbr);
+	}
+	else
+	{
+		printf("\nCreate EventFlags %s False. Total EventFlags Number is %d, ",GroupStatic_Task_Ints_To_Task_Lcd.tx_event_flags_group_name,EventFlagsNbr);
+	}
+	#endif
+}
+
 
 #if 1
 
@@ -1113,143 +1140,6 @@ ULONG 		Task1_Arg;
 uint64_t	Task1_Stack[TASK1_STACK_SIZE/8];
 #define 	TASK1_PRIORITY	(10)
 #define		TASK1_PREE_TH	(10)
-
-TX_THREAD	TASK2_TCB;
-#define		TASK2_NAME		"TASK2_NAME"
-extern 		void Task2_Main(ULONG arg);
-ULONG 		Task2_Arg;
-#define 	TASK2_STACK_SIZE	(512)
-uint64_t	Task2_Stack[TASK2_STACK_SIZE/8];
-#define 	TASK2_PRIORITY	(10)
-#define		TASK2_PREE_TH	(10)
-
-TX_THREAD	TASK3_TCB;
-#define		TASK3_NAME		"TASK3_NAME"
-extern 		void Task3_Main(ULONG arg);
-ULONG 		Task3_Arg;
-#define 	TASK3_STACK_SIZE	(1024)
-uint64_t	Task3_Stack[TASK3_STACK_SIZE/8];
-#define 	TASK3_PRIORITY	(10)
-#define		TASK3_PREE_TH	(10)
-
-TX_THREAD	Task_Lcd_TCB;
-#define		TASK_LCD_NAME		"TASK_LCD_NAME"
-extern 		void Task_Lcd_Main(ULONG arg);
-ULONG 		Task_Lcd_Arg;
-#define 	TASK_LCD_STACK_SIZE	(1024)
-uint64_t	Task_Lcd_Stack[TASK_LCD_STACK_SIZE/8];
-#define 	TASK_LCD_PRIORITY	(10)
-#define		TASK_LCD_PREE_TH	(10)
-
-
-
-void tx_application_define(void *first_unused_memory)
-{
-	UINT Rtn = 0;
-	
-	Rtn = tx_thread_create(
-		&TASK1_TCB,
-		TASK1_NAME,
-		Task1_Main,
-		Task1_Arg,
-		Task1_Stack,
-		TASK1_STACK_SIZE,
-		TASK1_PRIORITY,
-		TASK1_PREE_TH,
-		TX_NO_TIME_SLICE,
-		TX_AUTO_START
-	);
-	if(Rtn == TX_SUCCESS)
-	{
-		TaskNbr++;
-		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK1_NAME,TaskNbr);
-	}
-	else
-	{
-		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK1_NAME,TaskNbr);
-	}
-
-	Rtn = tx_thread_create(
-		&TASK2_TCB,
-		TASK2_NAME,
-		Task2_Main,
-		Task2_Arg,
-		Task2_Stack,
-		TASK2_STACK_SIZE,
-		TASK2_PRIORITY,
-		TASK2_PREE_TH,
-		TX_NO_TIME_SLICE,
-		TX_AUTO_START
-	);
-	if(Rtn == TX_SUCCESS)
-	{
-		TaskNbr++;
-		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK2_NAME,TaskNbr);
-	}
-	else
-	{
-		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK2_NAME,TaskNbr);
-	}
-	
-	Rtn = tx_thread_create(
-		&TASK3_TCB,
-		TASK3_NAME,
-		Task3_Main,
-		Task3_Arg,
-		Task3_Stack,
-		TASK3_STACK_SIZE,
-		TASK3_PRIORITY,
-		TASK3_PREE_TH,
-		TX_NO_TIME_SLICE,
-		TX_AUTO_START
-	);
-	if(Rtn == TX_SUCCESS)
-	{
-		TaskNbr++;
-		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK3_NAME,TaskNbr);
-	}
-	else
-	{
-		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK3_NAME,TaskNbr);
-	}
-	
-	Rtn = tx_thread_create(
-		&Task_Lcd_TCB,
-		TASK_LCD_NAME,
-		Task_Lcd_Main,
-		Task_Lcd_Arg,
-		Task_Lcd_Stack,
-		TASK_LCD_STACK_SIZE,
-		TASK_LCD_PRIORITY,
-		TASK_LCD_PREE_TH,
-		TX_NO_TIME_SLICE,
-		TX_AUTO_START
-	);
-	if(Rtn == TX_SUCCESS)
-	{
-		TaskNbr++;
-		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK_LCD_NAME,TaskNbr);
-	}
-	else
-	{
-		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK_LCD_NAME,TaskNbr);
-	}
-	
-	
-	Rtn = tx_event_flags_create(&GroupStatic_Task_Ints_To_Task_Lcd,"GroupStatic_Task_Ints_To_Task_Lcd");
-	if(Rtn == TX_SUCCESS)
-	{
-		EventFlagsNbr++;
-		printf("\nCreate EventFlags %s Success. Total EventFlags Number is %d, ",GroupStatic_Task_Ints_To_Task_Lcd.tx_event_flags_group_name,EventFlagsNbr);
-	}
-	else
-	{
-		printf("\nCreate EventFlags %s False. Total EventFlags Number is %d, ",GroupStatic_Task_Ints_To_Task_Lcd.tx_event_flags_group_name,EventFlagsNbr);
-	}
-	
-	
-}
-
 
 void Task1_Main(ULONG arg)
 {
@@ -1280,6 +1170,42 @@ void Task1_Main(ULONG arg)
 	}
 }
 
+uint8_t Usr_Create_Task1(void)
+{	
+	UINT Rtn = 0;
+	
+	Rtn = tx_thread_create(
+		&TASK1_TCB,
+		TASK1_NAME,
+		Task1_Main,
+		Task1_Arg,
+		Task1_Stack,
+		TASK1_STACK_SIZE,
+		TASK1_PRIORITY,
+		TASK1_PREE_TH,
+		TX_NO_TIME_SLICE,
+		TX_AUTO_START
+	);
+	if(Rtn == TX_SUCCESS)
+	{
+		TaskNbr++;
+		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK1_NAME,TaskNbr);
+	}
+	else
+	{
+		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK1_NAME,TaskNbr);
+	}
+}
+
+
+TX_THREAD	TASK2_TCB;
+#define		TASK2_NAME		"TASK2_NAME"
+extern 		void Task2_Main(ULONG arg);
+ULONG 		Task2_Arg;
+#define 	TASK2_STACK_SIZE	(512)
+uint64_t	Task2_Stack[TASK2_STACK_SIZE/8];
+#define 	TASK2_PRIORITY	(10)
+#define		TASK2_PREE_TH	(10)
 
 void Task2_Main(ULONG arg)
 {
@@ -1309,6 +1235,44 @@ void Task2_Main(ULONG arg)
 	}
 }
 
+uint8_t Usr_Create_Task2(void)
+{
+	UINT Rtn = 0;
+	
+	Rtn = tx_thread_create(
+		&TASK2_TCB,
+		TASK2_NAME,
+		Task2_Main,
+		Task2_Arg,
+		Task2_Stack,
+		TASK2_STACK_SIZE,
+		TASK2_PRIORITY,
+		TASK2_PREE_TH,
+		TX_NO_TIME_SLICE,
+		TX_AUTO_START
+	);
+	if(Rtn == TX_SUCCESS)
+	{
+		TaskNbr++;
+		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK2_NAME,TaskNbr);
+	}
+	else
+	{
+		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK2_NAME,TaskNbr);
+	}
+}
+
+
+#if 1
+// About TasK3, Begin;
+TX_THREAD	TASK3_TCB;
+#define		TASK3_NAME		"TASK3_NAME"
+extern 		void Task3_Main(ULONG arg);
+ULONG 		Task3_Arg;
+#define 	TASK3_STACK_SIZE	(1024)
+uint64_t	Task3_Stack[TASK3_STACK_SIZE/8];
+#define 	TASK3_PRIORITY	(10)
+#define		TASK3_PREE_TH	(10)
 
 void Task3_Main(ULONG arg)
 {
@@ -1338,9 +1302,147 @@ void Task3_Main(ULONG arg)
 	}
 }
 
+uint8_t Usr_Create_Task3(void)
+{
+	UINT Rtn = 0;
+	Rtn = tx_thread_create(
+		&TASK3_TCB,
+		TASK3_NAME,
+		Task3_Main,
+		Task3_Arg,
+		Task3_Stack,
+		TASK3_STACK_SIZE,
+		TASK3_PRIORITY,
+		TASK3_PREE_TH,
+		TX_NO_TIME_SLICE,
+		TX_AUTO_START
+	);
+	if(Rtn == TX_SUCCESS)
+	{
+		TaskNbr++;
+		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK3_NAME,TaskNbr);
+	}
+	else
+	{
+		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK3_NAME,TaskNbr);
+	}
+}
+// About Task3, End;
+#endif	
+
+#if 1
+// About TaskKey, Begin;
+
+TX_THREAD	Task_Key_TCB;
+#define		TASK_KEY_NAME		"TASK_KEY_NAME"
+extern 		void Task_Key_Main(ULONG arg);
+ULONG 		Task_Key_Arg;
+#define 	TASK_KEY_STACK_SIZE	(512)
+uint64_t	Task_Key_Stack[TASK_KEY_STACK_SIZE/8];
+#define 	TASK_KEY_PRIORITY	(10)
+#define		TASK_KEY_PREE_TH	(10)
+
+
+extern ULONG  _tx_time_get(VOID);
+
+void Task_Key_Main(ULONG arg)
+{	
+	uint8_t i;
+	
+	UINT Rtn;
+	
+	arg = arg;
+	
+	printf("\nTask_Key Startup. ");
+	
+	LCD_ShowString(150,80,"T  Key",RED,WHITE,16,0);
+	
+	while(1)
+	{
+		
+		#if 0
+		
+		Task_Key_RunCnt++;
+		printf("\nTask_Key RunCnt,%d,",Task_Key_RunCnt);
+		
+		Rtn = tx_event_flags_set(&GroupStatic_Task_Ints_To_Task_Lcd,DEF_EVTFLG_KEY,TX_OR);
+		if(Rtn == TX_SUCCESS)
+		{
+			printf("\nTask_Key call tx_event_flags_set() Success. ");
+		}
+		else
+		{
+			printf("\nTask_Key call tx_event_flags_set() False. Rtn, %d, ",Rtn);
+		}
+		
+		tx_thread_sleep(8000);
+		#endif
+		
+		#if 1
+		// printf("\nTask_Led RunCnt,%d,",Task_Key_RunCnt);
+		Task_Key_RunCnt++;
+		
+		#if(1) // Led process;
+		for(i=0;i<DEF_LED_NBRMAX;i++)
+		{
+			LedSt[i].keeptime++;
+			Usr_Led_Process(i);
+		}
+		#endif
+		
+		Usr_Key_Proc1();
+		
+		tx_thread_sleep(10);
+		
+		//printf("\nUsr_TickCounter4,%d, %d, ",Usr_TickCounter4,_tx_time_get());
+		
+		#endif
+	}
+}
+
+uint8_t Usr_Create_Task_Key(void)
+{
+	UINT Rtn = 0;
+	Rtn = tx_thread_create(
+		&Task_Key_TCB,
+		TASK_KEY_NAME,
+		Task_Key_Main,
+		Task_Key_Arg,
+		Task_Key_Stack,
+		TASK_KEY_STACK_SIZE,
+		TASK_KEY_PRIORITY,
+		TASK_KEY_PREE_TH,
+		TX_NO_TIME_SLICE,
+		TX_AUTO_START
+	);
+	if(Rtn == TX_SUCCESS)
+	{
+		TaskNbr++;
+		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK_KEY_NAME,TaskNbr);
+	}
+	else
+	{
+		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK_KEY_NAME,TaskNbr);
+	}
+}
+
+// About TaskKey, End;
+#endif
+
+
+TX_THREAD	Task_Lcd_TCB;
+#define		TASK_LCD_NAME		"TASK_LCD_NAME"
+extern 		void Task_Lcd_Main(ULONG arg);
+ULONG 		Task_Lcd_Arg;
+#define 	TASK_LCD_STACK_SIZE	(1024)
+uint64_t	Task_Lcd_Stack[TASK_LCD_STACK_SIZE/8];
+#define 	TASK_LCD_PRIORITY	(10)
+#define		TASK_LCD_PREE_TH	(10)
+
+
 void Task_Lcd_Main(ULONG arg)
 {
-
+	
 	UINT Rtn = 0;
 	ULONG evtflgs = 0;
 	
@@ -1349,6 +1451,7 @@ void Task_Lcd_Main(ULONG arg)
 	printf("\nTask_Lcd Startup."); 
 	
 	Usr_ILI9341_Init();
+	
 	
 	#if 0
 	while(1)
@@ -1370,8 +1473,11 @@ void Task_Lcd_Main(ULONG arg)
 							&evtflgs,
 							TX_WAIT_FOREVER
 							);
+							
 		if(Rtn == TX_SUCCESS)
 		{
+			Task_Lcd_RunCnt++;
+			
 			if((evtflgs&DEF_EVTFLG_TASK1) != 0)
 			{
 				
@@ -1412,7 +1518,35 @@ void Task_Lcd_Main(ULONG arg)
 			{
 
 			}
+			
+			if((evtflgs&DEF_EVTFLG_KEY) != 0)
+			{
+				//Gui_StrCenter(0,2,"Task3 Cnt = .",BLACK,BLUE,16,1);
+				Show_Str(0,80,"Task Key: ",RED,BLUE,16,1);
+				LCD_ShowIntNum(80,80,Task_Key_RunCnt,5,RED,WHITE,16);
+				
+				evtflgs &= ~(DEF_EVTFLG_KEY);
+			}
+			else
+			{
 
+			}
+			
+			if((evtflgs&DEF_EVTFLG_LVGL) != 0)
+			{
+				//Gui_StrCenter(0,2,"Task3 Cnt = .",BLACK,BLUE,16,1);
+				Show_Str(0,120,"Task LVGL: ",RED,BLUE,16,1);
+				LCD_ShowIntNum(80,120,Task_Lvgl_RunCnt,5,RED,WHITE,16);
+				
+				evtflgs &= ~(DEF_EVTFLG_LVGL);
+			}
+			else
+			{
+				
+			}
+			
+			LCD_ShowIntNum(80,100,Task_Lcd_RunCnt,5,RED,WHITE,16);
+			
 			evtflgs = 0;
 		}
 		else
@@ -1421,7 +1555,64 @@ void Task_Lcd_Main(ULONG arg)
 		}
 	}
 	#endif
+
 }
+
+
+uint8_t Usr_Create_Task_Lcd(void)
+{
+	UINT Rtn = 0;
+
+	Rtn = tx_thread_create(
+		&Task_Lcd_TCB,
+		TASK_LCD_NAME,
+		Task_Lcd_Main,
+		Task_Lcd_Arg,
+		Task_Lcd_Stack,
+		TASK_LCD_STACK_SIZE,
+		TASK_LCD_PRIORITY,
+		TASK_LCD_PREE_TH,
+		TX_NO_TIME_SLICE,
+		TX_AUTO_START
+	);
+	if(Rtn == TX_SUCCESS)
+	{
+		TaskNbr++;
+		printf("\nCreate Task %s Success. Total Task Number is %d, ",TASK_LCD_NAME,TaskNbr);
+	}
+	else
+	{
+		printf("\nCreate Task %s False. Total Task Number is %d, ",TASK_LCD_NAME,TaskNbr);
+	}
+}
+
+
+
+void tx_application_define(void *first_unused_memory)
+{
+	//UINT Rtn = 0;
+
+	#if 0
+	Usr_EventGroups_Init();
+	
+	
+	Usr_Create_Task1();
+	Usr_Create_Task2();
+	Usr_Create_Task3();
+	
+	Usr_Create_Task_Key();
+	
+	Usr_Create_Task_Lcd();
+	#endif
+	
+	#if 1
+	Usr_Create_Task_Lvgl();
+	#endif
+	
+}
+
+
+
 
 
 

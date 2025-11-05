@@ -43,13 +43,17 @@ void Usr_Timer_IntHandler(void)
 	
 	Flg_Led_Time = 1;
 	Led_TimeSlice++;
-
 	
-#if(0) // defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
-#include "Usr_Config.h"
-#include "Usr_Comm.h"
+	
+	#if(0) // defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
+	#include "Usr_Config.h"
+	#include "Usr_Comm.h"
 	Usr_TickHandler();
-#endif
+	#endif
+	
+	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
+	Usr_TickHandler();
+	#endif
 }
 
 

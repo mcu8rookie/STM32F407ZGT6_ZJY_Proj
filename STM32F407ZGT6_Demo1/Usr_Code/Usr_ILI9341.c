@@ -11,9 +11,7 @@
 #include "Usr_ILI9341.h"
 #include "lcdfont.h"
 #include "test.h"
-
-
-
+#include "gui.h"
 
 
 
@@ -827,7 +825,10 @@ void Usr_ILI9341_Init(void)
 	Show_Str(0,20,"Task1: ",RED,BLUE,16,1);
 	Show_Str(0,40,"Task2: ",RED,BLUE,16,1);
 	Show_Str(0,60,"Task3: ",RED,BLUE,16,1);
-	Show_Str(0,80,"Task4: ",RED,BLUE,16,1);
+	Show_Str(0,80,"Task Key: ",RED,BLUE,16,1);
+	
+	Show_Str(0,100,"Task Lcd: ",RED,BLUE,16,1);
+	Show_Str(0,120,"Task LVGL: ",RED,BLUE,16,1);
 }
 
 
