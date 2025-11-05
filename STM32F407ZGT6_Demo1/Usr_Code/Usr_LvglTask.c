@@ -146,7 +146,7 @@ TX_THREAD	Task_Lvgl_TCB;
 #define		TASK_LVGL_NAME		"TASK_LVGL_NAME"
 extern 		void Task_Lvgl_Main(ULONG arg);
 ULONG 		Task_Lvgl_Arg;
-#define 	TASK_LVGL_STACK_SIZE	(1024)
+#define 	TASK_LVGL_STACK_SIZE	(2048)
 uint64_t	Task_Lvgl_Stack[TASK_LVGL_STACK_SIZE/8];
 #define 	TASK_Lvgl_PRIORITY	(10)
 #define		TASK_Lvgl_PREE_TH	(10)
@@ -178,12 +178,22 @@ void Task_Lvgl_Main(ULONG arg)
 	#endif
 	
 	#if 0
-	lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
-	lv_obj_set_size(checkbox_obj,160,30);
-	lv_obj_align(checkbox_obj,LV_ALIGN_CENTER,0,0);
+	{
+		lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
+		lv_obj_set_size(checkbox_obj,160,30);
+		lv_obj_align(checkbox_obj,LV_ALIGN_CENTER,0,0);
+	}
+	#endif
+
+	#if 1
+	{
+		lv_obj_t *switch_obj = lv_switch_create(lv_scr_act());
+		lv_obj_set_size(switch_obj,60,30);
+		lv_obj_align(switch_obj,LV_ALIGN_CENTER,0,0);
+	}
 	#endif
 	
-	#if 1
+	#if 0
 	{
 	    lv_obj_t * obj = lv_obj_create(lv_scr_act());
 	    //lv_obj_set_size(obj, LV_PCT(20), LV_PCT(10));
@@ -210,7 +220,7 @@ void Task_Lvgl_Main(ULONG arg)
 	{
 		Task_Lvgl_RunCnt++;
 		
-		printf("\nTask Lvgl RunCnt,%d,",Task_Lvgl_RunCnt);
+		//printf("\nTask Lvgl RunCnt,%d,",Task_Lvgl_RunCnt);
 		
 		#if 0
 		Rtn = tx_event_flags_set(&GroupStatic_Task_Ints_To_Task_Lcd,DEF_EVTFLG_LVGL,TX_OR);

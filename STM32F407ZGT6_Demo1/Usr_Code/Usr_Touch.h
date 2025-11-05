@@ -94,7 +94,14 @@ uint8_t TP_Init(void);								  //³õÊ¼»¯
 // Maybe XPT2046 is not SPI communation;
 // So bellow will maybe not standard SPI action.
 
+extern uint8_t Usr_TP_Flag;
+
+extern uint16_t lastpos[2];
+
+
 uint8_t Usr_TP_Init(void);
+
+void Usr_TP_Main(void);
 
 #endif
 

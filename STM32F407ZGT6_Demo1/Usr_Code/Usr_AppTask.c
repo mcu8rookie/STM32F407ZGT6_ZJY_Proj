@@ -1392,6 +1392,8 @@ void Task_Key_Main(ULONG arg)
 		
 		Usr_Key_Proc1();
 		
+		Usr_TP_Main();
+		
 		tx_thread_sleep(10);
 		
 		//printf("\nUsr_TickCounter4,%d, %d, ",Usr_TickCounter4,_tx_time_get());
@@ -1592,17 +1594,17 @@ void tx_application_define(void *first_unused_memory)
 {
 	//UINT Rtn = 0;
 
-	#if 0
-	Usr_EventGroups_Init();
+	#if 1
+	//Usr_EventGroups_Init();
 	
 	
-	Usr_Create_Task1();
-	Usr_Create_Task2();
-	Usr_Create_Task3();
+	//Usr_Create_Task1();
+	//Usr_Create_Task2();
+	//Usr_Create_Task3();
 	
 	Usr_Create_Task_Key();
 	
-	Usr_Create_Task_Lcd();
+	//Usr_Create_Task_Lcd();
 	#endif
 	
 	#if 1

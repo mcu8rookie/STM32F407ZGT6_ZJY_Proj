@@ -66,6 +66,12 @@ void Usr_TickHandler(void)
 	
 	Flg_EvtMs_1 = 1;
 	
+	
+	#if(1)
+	#include "lv_hal_tick.h"
+	lv_tick_inc(1);
+	#endif
+	
 	if(Usr_TickCounter1>=10)
 	{
 		Flg_EvtMs_10 = 1;

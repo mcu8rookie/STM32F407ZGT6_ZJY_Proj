@@ -14,6 +14,7 @@
 #include "../../lvgl.h"
 
 #include "Usr_Key.h"
+#include "Usr_Touch.h"
 
 /*********************
  *      DEFINES
@@ -26,7 +27,7 @@
 /**********************
  *  STATIC PROTOTYPES
  **********************/
-#if 0
+#if 1
 static void touchpad_init(void);
 static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data);
 static bool touchpad_is_pressed(void);
@@ -62,15 +63,18 @@ static bool button_is_pressed(uint8_t id);
 /**********************
  *  STATIC VARIABLES
  **********************/
- #if 0
+
 lv_indev_t * indev_touchpad;
+
+#if 0
 lv_indev_t * indev_mouse;
 lv_indev_t * indev_keypad;
 lv_indev_t * indev_encoder;
 #endif
 
+#if 0
 lv_indev_t * indev_button;
-
+#endif
 
 #if 0
 static int32_t encoder_diff;
@@ -98,26 +102,28 @@ void lv_port_indev_init(void)
      *  The `..._read()` function are only examples.
      *  You should shape them according to your hardware
      */
-
+	
     static lv_indev_drv_t indev_drv;
-
+	
     /*------------------
      * Touchpad
      * -----------------*/
-	#if 0
+	#if 1
     /*Initialize your touchpad if you have*/
     touchpad_init();
-
+	
     /*Register a touchpad input device*/
     lv_indev_drv_init(&indev_drv);
     indev_drv.type = LV_INDEV_TYPE_POINTER;
     indev_drv.read_cb = touchpad_read;
     indev_touchpad = lv_indev_drv_register(&indev_drv);
+	#endif
 	
+	#if 0
     /*------------------
      * Mouse
      * -----------------*/
-
+	
     /*Initialize your mouse if you have*/
     mouse_init();
 
@@ -168,7 +174,8 @@ void lv_port_indev_init(void)
      *and assign this input device to group to navigate in it:
      *`lv_indev_set_group(indev_encoder, group);`*/
 	#endif
-	
+
+	#if 0
     /*------------------
      * Button
      * -----------------*/
@@ -197,6 +204,7 @@ void lv_port_indev_init(void)
     };
     #endif
     lv_indev_set_button_points(indev_button, btn_points);
+    #endif
 }
 
 /**********************
@@ -206,11 +214,12 @@ void lv_port_indev_init(void)
 /*------------------
  * Touchpad
  * -----------------*/
-#if 0
+#if 1
 /*Initialize your touchpad*/
 static void touchpad_init(void)
 {
     /*Your code comes here*/
+    Usr_TP_Init();
 }
 
 /*Will be called by the library to read the touchpad*/
@@ -218,7 +227,7 @@ static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
 {
     static lv_coord_t last_x = 0;
     static lv_coord_t last_y = 0;
-
+	
     /*Save the pressed coordinates and the state*/
     if(touchpad_is_pressed()) {
         touchpad_get_xy(&last_x, &last_y);
@@ -227,7 +236,7 @@ static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
     else {
         data->state = LV_INDEV_STATE_REL;
     }
-
+	
     /*Set the last pressed coordinates*/
     data->point.x = last_x;
     data->point.y = last_y;
@@ -237,7 +246,11 @@ static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
 static bool touchpad_is_pressed(void)
 {
     /*Your code comes here*/
-
+	if(Usr_TP_Flag == 1)
+	{
+		return true;
+	}
+	
     return false;
 }
 
@@ -245,11 +258,27 @@ static bool touchpad_is_pressed(void)
 static void touchpad_get_xy(lv_coord_t * x, lv_coord_t * y)
 {
     /*Your code comes here*/
-
+	#if 0
     (*x) = 0;
     (*y) = 0;
+    #endif
+	
+    #if 1
+	if(Usr_TP_Flag == 1)
+	{
+		//(*x)=tp_dev.x[0];
+		//(*y)=tp_dev.y[0];
+		
+		(*x)=lastpos[0];
+		(*y)=lastpos[1];
+		
+		Usr_TP_Flag = 0;
+	}
+    #endif
 }
+#endif
 
+#if 0
 /*------------------
  * Mouse
  * -----------------*/
@@ -379,6 +408,7 @@ static void encoder_handler(void)
 }
 #endif
 
+#if 0
 /*------------------
  * Button
  * -----------------*/
@@ -467,6 +497,7 @@ static bool button_is_pressed(uint8_t id)
 	
     return false;
 }
+#endif
 
 #else /*Enable this file at the top*/
 

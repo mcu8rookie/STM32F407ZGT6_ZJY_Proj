@@ -198,7 +198,7 @@ void Touch_Test(void)
 		tp_dev.scan(0);//扫描
 		if(tp_dev.sta&TP_PRES_DOWN)//有按键被按下
 		{	
-			delay_ms(1);//必要的延时,否则老认为有按键按下.
+			//delay_ms(1);//必要的延时,否则老认为有按键按下.
 			tx_thread_sleep(1);
 			if(tp_dev.x[0]<lcddev.width&&tp_dev.y[0]<lcddev.height)
 			{	

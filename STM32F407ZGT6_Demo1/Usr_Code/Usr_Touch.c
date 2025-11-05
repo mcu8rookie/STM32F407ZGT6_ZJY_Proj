@@ -553,6 +553,7 @@ uint8_t TP_Init(void)
 #if 1
 // Maybe XPT2046 is not SPI communation;
 // So bellow will maybe not standard SPI action.
+uint16_t lastpos[2];
 
 uint8_t Usr_TP_Init(void)
 {	
@@ -620,8 +621,46 @@ uint8_t Usr_TP_Init(void)
 	TP_Get_Adjdata();	
 	#endif
 	
+	lastpos[0] = 0xffff;
+	
 	return 1;
 }
+
+uint8_t Usr_TP_Flag = 0;
+
+
+
+void Usr_TP_Main(void)
+{
+	
+	//while(1)
+	{	
+		tp_dev.scan(0);
+		
+		if(tp_dev.sta&TP_PRES_DOWN)
+		{	
+			//tx_thread_sleep(1);
+			if(tp_dev.x[0]<lcddev.width&&tp_dev.y[0]<lcddev.height)
+			{	
+				if(lastpos[0]==0XFFFF)
+				{
+					lastpos[0]=tp_dev.x[0];
+					lastpos[1]=tp_dev.y[0];
+				}
+				//LCD_DrawRoughLine(lastpos[0],lastpos[1],tp_dev.x[0],tp_dev.y[0],RED);//»­Ïß
+				//LCD_DrawPoint(tp_dev.x[0],tp_dev.y[0],RED);
+				TP_Draw_Big_Point(tp_dev.x[0],tp_dev.y[0],RED);
+				
+				lastpos[0]=tp_dev.x[0];
+				lastpos[1]=tp_dev.y[0];
+				
+				Usr_TP_Flag = 1;
+				
+			}
+		}
+  	}
+}
+
 
 
 #endif

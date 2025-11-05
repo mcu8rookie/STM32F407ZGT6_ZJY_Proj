@@ -54,6 +54,7 @@ void Usr_Timer_IntHandler(void)
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_THREADX))
 	Usr_TickHandler();
 	#endif
+
 }
 
 
