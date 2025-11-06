@@ -1337,7 +1337,7 @@ TX_THREAD	Task_Key_TCB;
 #define		TASK_KEY_NAME		"TASK_KEY_NAME"
 extern 		void Task_Key_Main(ULONG arg);
 ULONG 		Task_Key_Arg;
-#define 	TASK_KEY_STACK_SIZE	(512)
+#define 	TASK_KEY_STACK_SIZE	(1024)
 uint64_t	Task_Key_Stack[TASK_KEY_STACK_SIZE/8];
 #define 	TASK_KEY_PRIORITY	(10)
 #define		TASK_KEY_PREE_TH	(10)

@@ -163,6 +163,22 @@ uint32_t Task_Lvgl_RunCnt = 0;
 extern TX_EVENT_FLAGS_GROUP GroupStatic_Task_Ints_To_Task_Lcd;
 
 
+lv_obj_t * label1_obj = NULL;
+lv_obj_t * label2_obj = NULL;
+lv_obj_t * label3_obj = NULL;
+
+lv_obj_t * label_tick_obj = NULL;
+
+
+lv_obj_t *textarea1_obj = NULL;
+lv_obj_t *textarea2_obj = NULL;		
+lv_obj_t *textarea3_obj = NULL;
+
+
+uint8_t label_tick_text[6] = {'0','0','0','0','0',0};
+uint8_t label_tick_buff[5] = {0,0,0,0,0};
+
+
 void Task_Lvgl_Main(ULONG arg)
 {
 	//EventBits_t Task_Lvgl_EvtBits;
@@ -177,7 +193,7 @@ void Task_Lvgl_Main(ULONG arg)
 	lv_port_disp_init();
 	lv_port_indev_init();
 	#endif
-
+	
 	#if 0
 	{
 		lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
@@ -188,35 +204,46 @@ void Task_Lvgl_Main(ULONG arg)
 	
 	#if 1
 	{
-		lv_obj_t * label1_obj = lv_label_create(lv_scr_act());
-		lv_obj_set_size(label1_obj,60,30);
+		// Label;
+		//lv_obj_t * label1_obj = lv_label_create(lv_scr_act());
+		label1_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label1_obj,90,30);
 		lv_label_set_text(label1_obj,"Label1");
 		lv_obj_align(label1_obj,LV_ALIGN_TOP_LEFT,10,10);
 		
-		lv_obj_t * label2_obj = lv_label_create(lv_scr_act());
-		lv_obj_set_size(label2_obj,60,30);
+		//lv_obj_t * label2_obj = lv_label_create(lv_scr_act());
+		label2_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label2_obj,90,30);
 		lv_label_set_text(label2_obj,"Label2");
-		lv_obj_align(label2_obj,LV_ALIGN_TOP_LEFT,100,10);
+		lv_obj_align(label2_obj,LV_ALIGN_TOP_LEFT,110,10);
 		
-		lv_obj_t * label3_obj = lv_label_create(lv_scr_act());
-		lv_obj_set_size(label3_obj,60,30);
+		//lv_obj_t * label3_obj = lv_label_create(lv_scr_act());
+		label3_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label3_obj,90,30);
 		lv_label_set_text(label3_obj,"Label3");
-		lv_obj_align(label3_obj,LV_ALIGN_TOP_LEFT,200,10);
+		lv_obj_align(label3_obj,LV_ALIGN_TOP_LEFT,210,10);
+
+		label_tick_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label_tick_obj,90,30);
+		lv_label_set_text(label_tick_obj,"TickCnt !");
+		lv_obj_align(label_tick_obj,LV_ALIGN_BOTTOM_RIGHT,0,0);
 		
 		
+		//  Button;
 		lv_obj_t * switch1_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch1_obj,60,30);
 		lv_obj_align(switch1_obj,LV_ALIGN_TOP_LEFT,10,50);
 		
 		lv_obj_t * switch2_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch2_obj,60,30);
-		lv_obj_align(switch2_obj,LV_ALIGN_TOP_LEFT,100,50);
+		lv_obj_align(switch2_obj,LV_ALIGN_TOP_LEFT,110,50);
 		
 		lv_obj_t * switch3_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch3_obj,60,30);
-		lv_obj_align(switch3_obj,LV_ALIGN_TOP_LEFT,200,50);
+		lv_obj_align(switch3_obj,LV_ALIGN_TOP_LEFT,210,50);
 		
 		
+		// Checkbox.
 		lv_obj_t *checkbox1_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox1_obj,100,30);
 		lv_checkbox_set_text(checkbox1_obj,"ckbx1");
@@ -225,14 +252,32 @@ void Task_Lvgl_Main(ULONG arg)
 		lv_obj_t *checkbox2_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox2_obj,100,30);
 		lv_checkbox_set_text(checkbox2_obj,"ckbx2");
-		lv_obj_align(checkbox2_obj,LV_ALIGN_TOP_LEFT,100,90);
+		lv_obj_align(checkbox2_obj,LV_ALIGN_TOP_LEFT,110,90);
 		
 		lv_obj_t *checkbox3_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox3_obj,100,30);
 		lv_checkbox_set_text(checkbox3_obj,"ckbx3");
-		lv_obj_align(checkbox3_obj,LV_ALIGN_TOP_LEFT,200,90);
+		lv_obj_align(checkbox3_obj,LV_ALIGN_TOP_LEFT,210,90);
 		
 		
+		// Textarea;
+		//lv_obj_t *textarea1_obj = lv_textarea_create(lv_scr_act());
+		textarea1_obj = lv_textarea_create(lv_scr_act());
+		lv_obj_set_size(textarea1_obj,90,30);
+		lv_textarea_set_text(textarea1_obj, "Key1 ON");
+		lv_obj_align(textarea1_obj,LV_ALIGN_TOP_LEFT,10,130);
+		
+		//lv_obj_t *textarea2_obj = lv_textarea_create(lv_scr_act());
+		textarea2_obj = lv_textarea_create(lv_scr_act());
+		lv_obj_set_size(textarea2_obj,90,30);
+		lv_textarea_set_text(textarea2_obj, "Key2 ON");
+		lv_obj_align(textarea2_obj,LV_ALIGN_TOP_LEFT,110,130);
+		
+		//lv_obj_t *textarea3_obj = lv_textarea_create(lv_scr_act());
+		textarea3_obj = lv_textarea_create(lv_scr_act());
+		lv_obj_set_size(textarea3_obj,90,30);
+		lv_textarea_set_text(textarea3_obj, "Key3 ON");
+		lv_obj_align(textarea3_obj,LV_ALIGN_TOP_LEFT,210,130);
 	}
 	#endif
 	
@@ -276,10 +321,53 @@ void Task_Lvgl_Main(ULONG arg)
 		{
 			printf("\nTask Lvgl call tx_event_flags_set() False. Rtn, %d, ",Rtn);
 		}
-
+		
 		tx_thread_sleep(1000);
 		#endif
 		
+		#if 1
+		{
+			if(Flg_EvtMs_1000==1)
+			{	
+				Flg_EvtMs_1000 = 0;
+				
+				label_tick_buff[4]++;
+				if(label_tick_buff[4]>=10)
+				{
+					label_tick_buff[4] = 0;
+					label_tick_buff[3]++;
+					if(label_tick_buff[3]>=10)
+					{
+						label_tick_buff[3] = 0;
+						label_tick_buff[2]++;
+						if(label_tick_buff[2]>=10)
+						{
+							label_tick_buff[2] = 0;
+							label_tick_buff[1]++;
+							if(label_tick_buff[1]>=10)
+							{
+								label_tick_buff[1] = 0;
+								label_tick_buff[0]++;
+								if(label_tick_buff[0]>=10)
+								{
+									label_tick_buff[0]=0;
+								}
+							}
+						}
+					}
+				}
+				
+				label_tick_text[4] = label_tick_buff[4] + '0';
+				label_tick_text[3] = label_tick_buff[3] + '0';
+				label_tick_text[2] = label_tick_buff[2] + '0';
+				label_tick_text[1] = label_tick_buff[1] + '0';
+				label_tick_text[0] = label_tick_buff[0] + '0';
+				
+				lv_label_set_text(label_tick_obj,label_tick_text);
+			}
+			
+		}
+		#endif
 		
 		#if 1
 		lv_timer_handler();

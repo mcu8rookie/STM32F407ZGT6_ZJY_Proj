@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F407xx,TX_INCLUDE_USER_DEFINE_FILE,TX_ENABLE_FPU_SUPPORT</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code;..\Usr_Code\lwbtn\src\include;..\Usr_Code\lwbtn\src\include\lwbtn;..\Usr_Code\threadx\common\inc;..\Usr_Code\threadx\ports\cortex_m4\keil\inc;..\Usr_Code\ZJYLCD;..\Usr_Code\lvgl-release-v8.3;..\Usr_Code\lvgl-release-v8.3\src;..\Usr_Code\lvgl-release-v8.3\src\core;..\Usr_Code\lvgl-release-v8.3\src\hal;..\Usr_Code\lvgl-release-v8.3\examples\porting</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code;..\Usr_Code\lwbtn\src\include;..\Usr_Code\lwbtn\src\include\lwbtn;..\Usr_Code\threadx\common\inc;..\Usr_Code\threadx\ports\cortex_m4\keil\inc;..\Usr_Code\ZJYLCD;..\Usr_Code\lvgl-release-v8.3;..\Usr_Code\lvgl-release-v8.3\src;..\Usr_Code\lvgl-release-v8.3\src\core;..\Usr_Code\lvgl-release-v8.3\src\hal;..\Usr_Code\lvgl-release-v8.3\examples\porting;..\Usr_Code\lvgl-release-v8.3\src\widgets</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -2679,25 +2679,27 @@
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\lvgl-release-v8.3\src\widgets\lv_textarea.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Lvgl_Port</GroupName>
+          <Files>
             <File>
               <FileName>lv_port_disp.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\lvgl-release-v8.3\examples\porting\lv_port_disp.c</FilePath>
             </File>
             <File>
-              <FileName>lv_port_fs.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Usr_Code\lvgl-release-v8.3\examples\porting\lv_port_fs.c</FilePath>
-            </File>
-            <File>
               <FileName>lv_port_indev.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\lvgl-release-v8.3\examples\porting\lv_port_indev.c</FilePath>
             </File>
+            <File>
+              <FileName>lv_port_fs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\lvgl-release-v8.3\examples\porting\lv_port_fs.c</FilePath>
+            </File>
           </Files>
-        </Group>
-        <Group>
-          <GroupName>Lvgl_Port</GroupName>
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>

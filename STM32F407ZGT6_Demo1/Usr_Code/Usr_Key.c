@@ -14,6 +14,12 @@
 #include "Usr_Key.h"
 #include "Usr_Led.h"
 
+#include "lv_conf.h"
+#include "lvgl.h"
+#include "lv_textarea.h"
+
+#include "Usr_LvglTask.h"
+
 
 uint8_t Usr_KeyCode1 = 0;
 uint8_t Usr_KeyCode2 = 0;
@@ -110,8 +116,16 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
-
+				
 				Usr_Flg_Key1 = 1;
+
+				#if 1
+				{
+					lv_label_set_text(label1_obj, "Key1 DN");
+					
+					lv_textarea_set_text(textarea1_obj,"Key1 DN");
+				}
+				#endif
 			}
 			break;
 			
@@ -134,6 +148,14 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				#endif
 
 				Usr_Flg_Key1 = 0;
+
+				#if 1
+				{
+					lv_label_set_text(label1_obj, "Key1 UP");
+					
+					lv_textarea_set_text(textarea1_obj,"Key1 UP");
+				}
+				#endif
 			}
 			break;
 			
@@ -177,6 +199,14 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				#endif
 
 				Usr_Flg_Key2 = 1;
+				
+				#if 1
+				{
+					lv_label_set_text(label2_obj, "Key2 DN");
+					
+					lv_textarea_set_text(textarea2_obj,"Key2 DN");
+				}
+				#endif
 			}
 			break;
 			
@@ -199,6 +229,14 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				#endif
 
 				Usr_Flg_Key2 = 0;
+
+				#if 1
+				{
+					lv_label_set_text(label2_obj, "Key2 UP");
+					
+					lv_textarea_set_text(textarea2_obj,"Key2 UP");
+				}
+				#endif
 			}
 			break;
 			
@@ -245,8 +283,17 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_ON, 1000, 1000);
 				#endif
-
+				
 				Usr_Flg_Key3 = 1;
+				
+				#if 1
+				{
+					lv_label_set_text(label3_obj, "Key3 DN");
+					
+					lv_textarea_set_text(textarea3_obj,"Key3 DN");
+					
+				}
+				#endif
 			}
 			break;
 			
@@ -274,6 +321,14 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				#endif
 				
 				Usr_Flg_Key3 = 0;
+				
+				#if 1
+				{
+					lv_label_set_text(label3_obj, "Key3 UP");
+					
+					lv_textarea_set_text(textarea3_obj,"Key3 UP");
+				}
+				#endif
 			}
 			break;
 			

@@ -151,7 +151,7 @@ void Usr_Lcd_Main(void)
 		LCD_ShowFloatNum1(128,70,t,4,RED,WHITE,16);
 		
 		t += 0.11f;
-
+		
 		Flg_EvtMs_1000 = 0;
   	}
 	#endif
