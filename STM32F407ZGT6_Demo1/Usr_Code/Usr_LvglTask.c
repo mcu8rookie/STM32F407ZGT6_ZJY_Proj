@@ -146,7 +146,8 @@ TX_THREAD	Task_Lvgl_TCB;
 #define		TASK_LVGL_NAME		"TASK_LVGL_NAME"
 extern 		void Task_Lvgl_Main(ULONG arg);
 ULONG 		Task_Lvgl_Arg;
-#define 	TASK_LVGL_STACK_SIZE	(2048)
+#define 	TASK_LVGL_STACK_SIZE	(4048)
+//#define 	TASK_LVGL_STACK_SIZE	(3072)
 uint64_t	Task_Lvgl_Stack[TASK_LVGL_STACK_SIZE/8];
 #define 	TASK_Lvgl_PRIORITY	(10)
 #define		TASK_Lvgl_PREE_TH	(10)
@@ -176,7 +177,7 @@ void Task_Lvgl_Main(ULONG arg)
 	lv_port_disp_init();
 	lv_port_indev_init();
 	#endif
-	
+
 	#if 0
 	{
 		lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
@@ -184,12 +185,54 @@ void Task_Lvgl_Main(ULONG arg)
 		lv_obj_align(checkbox_obj,LV_ALIGN_CENTER,0,0);
 	}
 	#endif
-
+	
 	#if 1
 	{
-		lv_obj_t *switch_obj = lv_switch_create(lv_scr_act());
-		lv_obj_set_size(switch_obj,60,30);
-		lv_obj_align(switch_obj,LV_ALIGN_CENTER,0,0);
+		lv_obj_t * label1_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label1_obj,60,30);
+		lv_label_set_text(label1_obj,"Label1");
+		lv_obj_align(label1_obj,LV_ALIGN_TOP_LEFT,10,10);
+		
+		lv_obj_t * label2_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label2_obj,60,30);
+		lv_label_set_text(label2_obj,"Label2");
+		lv_obj_align(label2_obj,LV_ALIGN_TOP_LEFT,100,10);
+		
+		lv_obj_t * label3_obj = lv_label_create(lv_scr_act());
+		lv_obj_set_size(label3_obj,60,30);
+		lv_label_set_text(label3_obj,"Label3");
+		lv_obj_align(label3_obj,LV_ALIGN_TOP_LEFT,200,10);
+		
+		
+		lv_obj_t * switch1_obj = lv_switch_create(lv_scr_act());
+		lv_obj_set_size(switch1_obj,60,30);
+		lv_obj_align(switch1_obj,LV_ALIGN_TOP_LEFT,10,50);
+		
+		lv_obj_t * switch2_obj = lv_switch_create(lv_scr_act());
+		lv_obj_set_size(switch2_obj,60,30);
+		lv_obj_align(switch2_obj,LV_ALIGN_TOP_LEFT,100,50);
+		
+		lv_obj_t * switch3_obj = lv_switch_create(lv_scr_act());
+		lv_obj_set_size(switch3_obj,60,30);
+		lv_obj_align(switch3_obj,LV_ALIGN_TOP_LEFT,200,50);
+		
+		
+		lv_obj_t *checkbox1_obj = lv_checkbox_create(lv_scr_act());
+		lv_obj_set_size(checkbox1_obj,100,30);
+		lv_checkbox_set_text(checkbox1_obj,"ckbx1");
+		lv_obj_align(checkbox1_obj,LV_ALIGN_TOP_LEFT,10,90);
+		
+		lv_obj_t *checkbox2_obj = lv_checkbox_create(lv_scr_act());
+		lv_obj_set_size(checkbox2_obj,100,30);
+		lv_checkbox_set_text(checkbox2_obj,"ckbx2");
+		lv_obj_align(checkbox2_obj,LV_ALIGN_TOP_LEFT,100,90);
+		
+		lv_obj_t *checkbox3_obj = lv_checkbox_create(lv_scr_act());
+		lv_obj_set_size(checkbox3_obj,100,30);
+		lv_checkbox_set_text(checkbox3_obj,"ckbx3");
+		lv_obj_align(checkbox3_obj,LV_ALIGN_TOP_LEFT,200,90);
+		
+		
 	}
 	#endif
 	

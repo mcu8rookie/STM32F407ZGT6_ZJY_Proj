@@ -72,7 +72,7 @@ lv_indev_t * indev_keypad;
 lv_indev_t * indev_encoder;
 #endif
 
-#if 0
+#if 1
 lv_indev_t * indev_button;
 #endif
 
@@ -104,6 +104,7 @@ void lv_port_indev_init(void)
      */
 	
     static lv_indev_drv_t indev_drv;
+    static lv_indev_drv_t indev_drv2;
 	
     /*------------------
      * Touchpad
@@ -181,6 +182,7 @@ void lv_port_indev_init(void)
      * -----------------*/
 
     /*Initialize your button if you have*/
+    
     button_init();
 	
     /*Register a button input device*/
@@ -190,21 +192,38 @@ void lv_port_indev_init(void)
     indev_button = lv_indev_drv_register(&indev_drv);
 	
     /*Assign buttons to points on the screen*/
-    #if 0
     static const lv_point_t btn_points[2] = {
         {10, 10},   /*Button 0 -> x:10; y:10*/
         {40, 100},  /*Button 1 -> x:40; y:100*/
     };
-    #endif
-    #if 1
-    static const lv_point_t btn_points[3] = {
-        {50,25},
-        {120,120},
-        {190,215},
-    };
-    #endif
+    
     lv_indev_set_button_points(indev_button, btn_points);
     #endif
+
+    
+	#if 1
+    /*------------------
+     * Button
+     * -----------------*/
+	
+    /*Initialize your button if you have*/
+    button_init();
+	
+    /*Register a button input device*/
+    lv_indev_drv_init(&indev_drv2);
+    indev_drv2.type = LV_INDEV_TYPE_BUTTON;
+    indev_drv2.read_cb = button_read;
+    indev_button = lv_indev_drv_register(&indev_drv2);
+	
+    /*Assign buttons to points on the screen*/
+    
+    static const lv_point_t btn_points[3] = {
+        {40,65},
+        {140,65},
+        {240,65},
+    };
+    lv_indev_set_button_points(indev_button, btn_points);
+	#endif
 }
 
 /**********************
@@ -408,7 +427,7 @@ static void encoder_handler(void)
 }
 #endif
 
-#if 0
+#if 1
 /*------------------
  * Button
  * -----------------*/

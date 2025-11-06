@@ -1564,7 +1564,7 @@ void Task_Lcd_Main(ULONG arg)
 uint8_t Usr_Create_Task_Lcd(void)
 {
 	UINT Rtn = 0;
-
+	
 	Rtn = tx_thread_create(
 		&Task_Lcd_TCB,
 		TASK_LCD_NAME,
