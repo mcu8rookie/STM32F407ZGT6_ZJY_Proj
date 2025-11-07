@@ -162,14 +162,25 @@ uint32_t Task_Lvgl_RunCnt = 0;
 
 extern TX_EVENT_FLAGS_GROUP GroupStatic_Task_Ints_To_Task_Lcd;
 
-
+// Label;
 lv_obj_t * label1_obj = NULL;
 lv_obj_t * label2_obj = NULL;
 lv_obj_t * label3_obj = NULL;
 
 lv_obj_t * label_tick_obj = NULL;
 
+//  Button;
+lv_obj_t * switch1_obj = NULL;
+lv_obj_t * switch2_obj = NULL;
+lv_obj_t * switch3_obj = NULL;
 
+// Checkbox.
+lv_obj_t *checkbox1_obj = NULL;
+lv_obj_t *checkbox2_obj = NULL;
+lv_obj_t *checkbox3_obj = NULL;
+
+
+// Textarea;
 lv_obj_t *textarea1_obj = NULL;
 lv_obj_t *textarea2_obj = NULL;		
 lv_obj_t *textarea3_obj = NULL;
@@ -178,6 +189,207 @@ lv_obj_t *textarea3_obj = NULL;
 uint8_t label_tick_text[6] = {'0','0','0','0','0',0};
 uint8_t label_tick_buff[5] = {0,0,0,0,0};
 
+static void event_handler(lv_event_t * e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t * obj = lv_event_get_target(e);
+    if(code == LV_EVENT_VALUE_CHANGED) //当值切换时执行如下操作
+    {
+        LV_LOG_USER("State: %s\n", lv_obj_has_state(obj, LV_STATE_CHECKED) ? "On" : "Off");
+    }
+}
+
+static void Usr_Button_Event_Handler(lv_event_t *e)
+{
+	lv_event_code_t code = lv_event_get_code(e);
+	lv_obj_t *obj = lv_event_get_target(e);
+	
+	//printf("\nButton Event code, %d, obj, 0x%08X,\tstate, %d,",code,obj,lv_obj_get_state(obj));
+	
+	if((obj == switch1_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Btn1 ON;");
+			
+			#if 1
+			{
+				lv_label_set_text(label1_obj, "Btn1 ON");
+				
+				lv_textarea_set_text(textarea1_obj,"Btn1 ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Btn1 OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label1_obj, "Btn1 OFF");
+				
+				lv_textarea_set_text(textarea1_obj,"Btn1 OFF");
+			}
+			#endif
+		}
+	}
+	
+	if((obj == switch2_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Btn2 ON;");
+
+			
+			#if 1
+			{
+				lv_label_set_text(label2_obj, "Btn2 ON");
+				
+				lv_textarea_set_text(textarea2_obj,"Btn2 ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Btn2 OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label2_obj, "Btn2 OFF");
+				
+				lv_textarea_set_text(textarea2_obj,"Btn2 OFF");
+			}
+			#endif
+		}
+	}
+	
+	if((obj == switch3_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Btn3 ON;");
+			
+			#if 1
+			{
+				lv_label_set_text(label3_obj, "Btn3 ON");
+				
+				lv_textarea_set_text(textarea3_obj,"Btn3 ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Btn3 OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label3_obj, "Btn3 OFF");
+				
+				lv_textarea_set_text(textarea3_obj,"Btn3 OFF");
+			}
+			#endif
+		}
+	}
+}
+
+static void Usr_Checkbox_Event_Handler(lv_event_t *e)
+{
+	lv_event_code_t code = lv_event_get_code(e);
+	lv_obj_t *obj = lv_event_get_target(e);
+
+	
+	//printf("\nCheckbox Event code, %d, obj, 0x%08X,\tstate, %d,",code,obj,lv_obj_get_state(obj));
+	
+	if((obj == checkbox1_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Ckbx1 ON;");
+			
+			#if 1
+			{
+				lv_label_set_text(label1_obj, "Ckbx1  ON");
+				
+				lv_textarea_set_text(textarea1_obj,"Ckbx1  ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Ckbx1  OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label1_obj, "Ckbx1  OFF");
+				
+				lv_textarea_set_text(textarea1_obj,"Ckbx1  OFF");
+			}
+			#endif
+		}
+	}
+	
+	if((obj == checkbox2_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Ckbx2 ON;");
+			
+			#if 1
+			{
+				lv_label_set_text(label2_obj, "Ckbx2  ON");
+				
+				lv_textarea_set_text(textarea2_obj,"Ckbx2  ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Ckbx2  OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label2_obj, "Ckbx2  OFF");
+				
+				lv_textarea_set_text(textarea2_obj,"Ckbx2  OFF");
+			}
+			#endif
+		}
+	}
+	
+	if((obj == checkbox3_obj)&&(code == LV_EVENT_VALUE_CHANGED))
+	{
+		printf("\n");
+		if(true == lv_obj_has_state(obj, LV_STATE_CHECKED))
+		{
+			printf("Ckbx3 ON;");
+			
+			#if 1
+			{
+				lv_label_set_text(label3_obj, "Ckbx3  ON");
+				
+				lv_textarea_set_text(textarea3_obj,"Ckbx3  ON");
+			}
+			#endif
+		}
+		else
+		{
+			printf("Ckbx3  OFF;");
+			
+			#if 1
+			{
+				lv_label_set_text(label3_obj, "Ckbx3  OFF");
+				
+				lv_textarea_set_text(textarea3_obj,"Ckbx3  OFF");
+			}
+			#endif
+		}
+	}
+}
 
 void Task_Lvgl_Main(ULONG arg)
 {
@@ -222,7 +434,7 @@ void Task_Lvgl_Main(ULONG arg)
 		lv_obj_set_size(label3_obj,90,30);
 		lv_label_set_text(label3_obj,"Label3");
 		lv_obj_align(label3_obj,LV_ALIGN_TOP_LEFT,210,10);
-
+		
 		label_tick_obj = lv_label_create(lv_scr_act());
 		lv_obj_set_size(label_tick_obj,90,30);
 		lv_label_set_text(label_tick_obj,"TickCnt !");
@@ -230,52 +442,58 @@ void Task_Lvgl_Main(ULONG arg)
 		
 		
 		//  Button;
-		lv_obj_t * switch1_obj = lv_switch_create(lv_scr_act());
+		switch1_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch1_obj,60,30);
 		lv_obj_align(switch1_obj,LV_ALIGN_TOP_LEFT,10,50);
+		lv_obj_add_event_cb(switch1_obj,Usr_Button_Event_Handler,LV_EVENT_ALL,NULL);
 		
-		lv_obj_t * switch2_obj = lv_switch_create(lv_scr_act());
+		switch2_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch2_obj,60,30);
 		lv_obj_align(switch2_obj,LV_ALIGN_TOP_LEFT,110,50);
+		lv_obj_add_event_cb(switch2_obj,Usr_Button_Event_Handler,LV_EVENT_ALL,NULL);
 		
-		lv_obj_t * switch3_obj = lv_switch_create(lv_scr_act());
+		switch3_obj = lv_switch_create(lv_scr_act());
 		lv_obj_set_size(switch3_obj,60,30);
 		lv_obj_align(switch3_obj,LV_ALIGN_TOP_LEFT,210,50);
+		lv_obj_add_event_cb(switch3_obj,Usr_Button_Event_Handler,LV_EVENT_ALL,NULL);
 		
 		
 		// Checkbox.
-		lv_obj_t *checkbox1_obj = lv_checkbox_create(lv_scr_act());
+		checkbox1_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox1_obj,100,30);
 		lv_checkbox_set_text(checkbox1_obj,"ckbx1");
 		lv_obj_align(checkbox1_obj,LV_ALIGN_TOP_LEFT,10,90);
+		lv_obj_add_event_cb(checkbox1_obj,Usr_Checkbox_Event_Handler,LV_EVENT_ALL,NULL);
 		
-		lv_obj_t *checkbox2_obj = lv_checkbox_create(lv_scr_act());
+		checkbox2_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox2_obj,100,30);
 		lv_checkbox_set_text(checkbox2_obj,"ckbx2");
 		lv_obj_align(checkbox2_obj,LV_ALIGN_TOP_LEFT,110,90);
+		lv_obj_add_event_cb(checkbox2_obj,Usr_Checkbox_Event_Handler,LV_EVENT_ALL,NULL);
 		
-		lv_obj_t *checkbox3_obj = lv_checkbox_create(lv_scr_act());
+		checkbox3_obj = lv_checkbox_create(lv_scr_act());
 		lv_obj_set_size(checkbox3_obj,100,30);
 		lv_checkbox_set_text(checkbox3_obj,"ckbx3");
 		lv_obj_align(checkbox3_obj,LV_ALIGN_TOP_LEFT,210,90);
+		lv_obj_add_event_cb(checkbox3_obj,Usr_Checkbox_Event_Handler,LV_EVENT_ALL,NULL);
 		
 		
 		// Textarea;
 		//lv_obj_t *textarea1_obj = lv_textarea_create(lv_scr_act());
 		textarea1_obj = lv_textarea_create(lv_scr_act());
-		lv_obj_set_size(textarea1_obj,90,30);
+		lv_obj_set_size(textarea1_obj,95,50);
 		lv_textarea_set_text(textarea1_obj, "Key1 ON");
 		lv_obj_align(textarea1_obj,LV_ALIGN_TOP_LEFT,10,130);
 		
 		//lv_obj_t *textarea2_obj = lv_textarea_create(lv_scr_act());
 		textarea2_obj = lv_textarea_create(lv_scr_act());
-		lv_obj_set_size(textarea2_obj,90,30);
+		lv_obj_set_size(textarea2_obj,95,50);
 		lv_textarea_set_text(textarea2_obj, "Key2 ON");
 		lv_obj_align(textarea2_obj,LV_ALIGN_TOP_LEFT,110,130);
 		
 		//lv_obj_t *textarea3_obj = lv_textarea_create(lv_scr_act());
 		textarea3_obj = lv_textarea_create(lv_scr_act());
-		lv_obj_set_size(textarea3_obj,90,30);
+		lv_obj_set_size(textarea3_obj,95,50);
 		lv_textarea_set_text(textarea3_obj, "Key3 ON");
 		lv_obj_align(textarea3_obj,LV_ALIGN_TOP_LEFT,210,130);
 	}
