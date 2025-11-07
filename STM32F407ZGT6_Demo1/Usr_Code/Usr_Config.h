@@ -78,6 +78,17 @@
 
 
 
+
+#define GUI_HANDCRAFT		1
+#define GUI_GUIDER			2
+//#define DEF_GUI_DESIGN_TYPE	GUI_HANDCRAFT
+#define DEF_GUI_DESIGN_TYPE	GUI_GUIDER
+
+
+
+
+
+
 #define SPI1_TYPE_NORMAL	(1)
 #define SPI1_TYPE_DMA		(2)
 #define DEF_SPI1_TYPE		SPI1_TYPE_NORMAL

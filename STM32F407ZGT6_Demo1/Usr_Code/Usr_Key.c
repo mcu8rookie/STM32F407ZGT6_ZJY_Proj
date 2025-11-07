@@ -107,6 +107,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				printf("\nKey1 Pressed.");
+				
 				#if 1
 				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_RESET);
 				#endif
@@ -118,8 +120,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				#endif
 				
 				Usr_Flg_Key1 = 1;
-
-				#if 1
+				
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label1_obj, "Key1 DN");
 					
@@ -131,6 +133,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				printf("\nKey1 Released.");
+				
 				#if 1
 				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_SET);
 				#endif
@@ -146,10 +150,10 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
-
+				
 				Usr_Flg_Key1 = 0;
-
-				#if 1
+				
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label1_obj, "Key1 UP");
 					
@@ -188,6 +192,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				printf("\nKey2 Pressed.");
+				
 				#if 1
 				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_RESET);
 				#endif
@@ -197,10 +203,10 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_ON, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
-
+				
 				Usr_Flg_Key2 = 1;
 				
-				#if 1
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label2_obj, "Key2 DN");
 					
@@ -212,6 +218,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				printf("\nKey2 Releassed.");
+				
 				#if 1
 				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_SET);
 				#endif
@@ -227,10 +235,10 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
-
+				
 				Usr_Flg_Key2 = 0;
-
-				#if 1
+				
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label2_obj, "Key2 UP");
 					
@@ -268,6 +276,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				printf("\nKey3 Pressed.");
 				
 				#if 0
 				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_RESET);
@@ -286,7 +295,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key3 = 1;
 				
-				#if 1
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label3_obj, "Key3 DN");
 					
@@ -299,6 +308,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				printf("\nKey3 Released.");
 				
 				#if 0
 				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_SET);
@@ -322,7 +332,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key3 = 0;
 				
-				#if 1
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label3_obj, "Key3 UP");
 					

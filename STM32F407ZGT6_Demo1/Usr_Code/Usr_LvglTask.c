@@ -16,6 +16,19 @@
 #include "Usr_LvglTask.h"
 
 
+#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+
+#include "gui_guider.h"
+#include "events_init.h"
+
+#include "lv_event.h"
+
+lv_ui guider_ui;
+
+#endif
+
+
+
 #if 0 //(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
 
 #include "FreeRTOSConfig.h"
@@ -391,6 +404,9 @@ static void Usr_Checkbox_Event_Handler(lv_event_t *e)
 	}
 }
 
+
+
+
 void Task_Lvgl_Main(ULONG arg)
 {
 	//EventBits_t Task_Lvgl_EvtBits;
@@ -406,15 +422,7 @@ void Task_Lvgl_Main(ULONG arg)
 	lv_port_indev_init();
 	#endif
 	
-	#if 0
-	{
-		lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
-		lv_obj_set_size(checkbox_obj,160,30);
-		lv_obj_align(checkbox_obj,LV_ALIGN_CENTER,0,0);
-	}
-	#endif
-	
-	#if 1
+	#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 	{
 		// Label;
 		//lv_obj_t * label1_obj = lv_label_create(lv_scr_act());
@@ -499,27 +507,12 @@ void Task_Lvgl_Main(ULONG arg)
 	}
 	#endif
 	
-	#if 0
-	{
-	    lv_obj_t * obj = lv_obj_create(lv_scr_act());
-	    //lv_obj_set_size(obj, LV_PCT(20), LV_PCT(10));
-	    lv_obj_set_size(obj, 200, 50);
-	    lv_obj_align(obj, LV_ALIGN_TOP_MID, 0, 0);
-		
-	    lv_obj_t * label = lv_label_create(obj);
-	    lv_label_set_text(label, "Hello, LVGL!");
-	    lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
-	}
-	#endif
 	
-	
-	#if 0
-	#include "gui_guider.h"
-	#include "events_init.h"
-	extern lv_ui guider_ui;
+	#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
 	
 	setup_ui(&guider_ui);
 	events_init(&guider_ui);
+	
 	#endif
 	
 	while(1)
@@ -581,9 +574,16 @@ void Task_Lvgl_Main(ULONG arg)
 				label_tick_text[1] = label_tick_buff[1] + '0';
 				label_tick_text[0] = label_tick_buff[0] + '0';
 				
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				lv_label_set_text(label_tick_obj,label_tick_text);
+				#endif
+				
+				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+				//lv_label_set_text(guider_ui.screen_label_2, label_tick_text);
+				//lv_textarea_set_text(guider_ui.screen_ta_1,label_tick_text);
+				#endif
+				
 			}
-			
 		}
 		#endif
 		

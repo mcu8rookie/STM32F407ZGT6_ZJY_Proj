@@ -13,6 +13,7 @@
 #include "lv_port_indev.h"
 #include "../../lvgl.h"
 
+#include "Usr_Config.h"
 #include "Usr_Key.h"
 #include "Usr_Touch.h"
 
@@ -216,12 +217,21 @@ void lv_port_indev_init(void)
     indev_button = lv_indev_drv_register(&indev_drv2);
 	
     /*Assign buttons to points on the screen*/
-    
+    #if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
     static const lv_point_t btn_points[3] = {
         {40,65},
         {140,65},
         {240,65},
     };
+    #endif
+    
+	#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+    static const lv_point_t btn_points[3] = {
+        {50,215},
+        {160,215},
+        {270,215},
+    };
+	#endif
     lv_indev_set_button_points(indev_button, btn_points);
 	#endif
 }
