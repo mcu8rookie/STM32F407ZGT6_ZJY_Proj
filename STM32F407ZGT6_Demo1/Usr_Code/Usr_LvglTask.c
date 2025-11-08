@@ -16,7 +16,7 @@
 #include "Usr_LvglTask.h"
 
 
-#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
 
 #include "gui_guider.h"
 #include "events_init.h"
@@ -422,7 +422,7 @@ void Task_Lvgl_Main(ULONG arg)
 	lv_port_indev_init();
 	#endif
 	
-	#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+	#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 	{
 		// Label;
 		//lv_obj_t * label1_obj = lv_label_create(lv_scr_act());
@@ -508,11 +508,24 @@ void Task_Lvgl_Main(ULONG arg)
 	#endif
 	
 	
-	#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+	#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+	{
+	//lv_style_t style_tmp;
+
+	//lv_style_init(&style_tmp);
+	//lv_style_set_text_font(&style_tmp,&lv_font_montserrat_48);
+	//lv_style_set_text_color(&style_tmp,lv_color_make(0x00, 0x00, 0xff));
+	//lv_style_set_bg_color(&style_tmp,lv_color_make(0xff, 0x00, 0xff));
+
+	
 	
 	setup_ui(&guider_ui);
 	events_init(&guider_ui);
-	
+
+	//lv_obj_add_style(guider_ui.screen_ta_1, &style_tmp, LV_STATE_DEFAULT);
+	lv_obj_set_style_bg_color(guider_ui.screen_ta_1,lv_color_hex(0x111111),LV_PART_MAIN);
+	lv_obj_set_style_text_font(guider_ui.screen_ta_1,&lv_font_montserratMedium_48,LV_PART_MAIN|LV_STATE_DEFAULT);
+	}
 	#endif
 	
 	while(1)
@@ -574,11 +587,11 @@ void Task_Lvgl_Main(ULONG arg)
 				label_tick_text[1] = label_tick_buff[1] + '0';
 				label_tick_text[0] = label_tick_buff[0] + '0';
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				lv_label_set_text(label_tick_obj,label_tick_text);
 				#endif
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_GUIDER))
 				//lv_label_set_text(guider_ui.screen_label_2, label_tick_text);
 				//lv_textarea_set_text(guider_ui.screen_ta_1,label_tick_text);
 				#endif

@@ -12550,7 +12550,8 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LV_VERSION_CHECK(8, 0, 0)
-const lv_font_t lv_font_montserrat_48 = {
+//const lv_font_t lv_font_montserrat_48 = {
+const lv_font_t lv_font_montserratMedium_48 = {
 #else
 lv_font_t lv_font_montserrat_48 = {
 #endif

@@ -21,14 +21,9 @@ typedef struct
 	lv_obj_t *screen;
 	bool screen_del;
 	lv_obj_t *screen_label_1;
-	lv_obj_t *screen_label_2;
 	lv_obj_t *screen_ta_1;
 	lv_obj_t *screen_btn_1;
 	lv_obj_t *screen_btn_1_label;
-	lv_obj_t *screen_btn_2;
-	lv_obj_t *screen_btn_2_label;
-	lv_obj_t *screen_btn_3;
-	lv_obj_t *screen_btn_3_label;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);
@@ -56,6 +51,8 @@ void setup_scr_screen(lv_ui *ui);
 
 LV_FONT_DECLARE(lv_font_montserratMedium_16)
 LV_FONT_DECLARE(lv_font_montserratMedium_12)
+LV_FONT_DECLARE(lv_font_montserratMedium_48)
+
 
 
 #ifdef __cplusplus

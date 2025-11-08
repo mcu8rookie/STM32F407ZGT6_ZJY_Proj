@@ -121,7 +121,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key1 = 1;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label1_obj, "Key1 DN");
 					
@@ -153,7 +153,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key1 = 0;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label1_obj, "Key1 UP");
 					
@@ -206,7 +206,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key2 = 1;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label2_obj, "Key2 DN");
 					
@@ -238,7 +238,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key2 = 0;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label2_obj, "Key2 UP");
 					
@@ -295,7 +295,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key3 = 1;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label3_obj, "Key3 DN");
 					
@@ -332,7 +332,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				
 				Usr_Flg_Key3 = 0;
 				
-				#if(defined(DEF_GUI_DESIGN_TYPE	)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
+				#if(defined(DEF_GUI_DESIGN_TYPE)&&(DEF_GUI_DESIGN_TYPE==GUI_HANDCRAFT))
 				{
 					lv_label_set_text(label3_obj, "Key3 UP");
 					

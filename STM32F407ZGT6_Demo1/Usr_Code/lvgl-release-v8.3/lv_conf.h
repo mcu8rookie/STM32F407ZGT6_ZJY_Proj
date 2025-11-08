@@ -28,13 +28,13 @@
 #define LV_VER_RES_MAX		(240)
 #endif
 
-#if 1
+#if 0
 #define MY_DISP_HOR_RES 	(320)
 #define MY_DISP_VER_RES 	(240)
 #define LV_VER_RES_MAX		(240)
 #endif
 
-#if 0
+#if 1
 #define MY_DISP_HOR_RES 	(240)
 #define MY_DISP_VER_RES 	(320)
 #define LV_VER_RES_MAX		(320)
@@ -398,7 +398,7 @@
 #define LV_FONT_MONTSERRAT_42 0
 #define LV_FONT_MONTSERRAT_44 0
 #define LV_FONT_MONTSERRAT_46 0
-#define LV_FONT_MONTSERRAT_48 0
+#define LV_FONT_MONTSERRAT_48 1
 
 /*Demonstrate special features*/
 #define LV_FONT_MONTSERRAT_12_SUBPX      0
